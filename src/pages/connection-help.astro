@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="Clash / Shadowrocket 连接排错工具：订阅、超时与规则问题｜网梯实验室"
+  description="交互式机场连接排错工具：按客户端（Clash Verge Rev、Shadowrocket、v2rayNG、FlClash）与故障现象（订阅失败、节点超时、无法分流、晚高峰卡顿）快速定位解决方法。"
+  canonicalPath="/connection-help/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '工具汇总', href: '/tools/' }, { label: '连接排错' }]} />
+    <span class="section-kicker">INTERACTIVE DIAGNOSTICS</span>
+    <h1>Clash / Shadowrocket 连接排错工具</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      选择你当前使用的客户端与遇到的异常现象，立即获取对应的排查步骤与延伸指南。
+    </p>
+
+    <div class="card" id="diag-tool">
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <label class="diag-field">
+          <span>1. 当前客户端</span>
+          <select id="diag-client">
+            <option value="clash">Clash Verge Rev / FlClash (Mihomo)</option>
+            <option value="sr">Shadowrocket / Stash (iOS)</option>
+            <option value="v2ray">v2rayN / v2rayNG</option>
+          </select>
+        </label>
+        <label class="diag-field">
+          <span>2. 遇到的故障现象</span>
+          <select id="diag-symptom">
+            <option value="sub">订阅拉取 / 更新失败</option>
+            <option value="timeout">全部节点显示 Timeout（超时）</option>
+            <option value="partial">浏览器能用但终端/应用不走代理</option>
+            <option value="slow">白天正常但晚高峰卡顿丢包</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="diag-output" class="diag-box"></div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const cSel = document.getElementById('diag-client') as HTMLSelectElement | null;
+  const sSel = document.getElementById('diag-symptom') as HTMLSelectElement | null;
+  const out = document.getElementById('diag-output');
+
+  const stepsMap: Record<string, { title: string; steps: string[]; link: string; linkLabel: string }> = {
+    'sub': {
+      title: '订阅拉取 / 更新失败排查',
+      steps: [
+        '先关闭“系统代理”和“TUN 模式”，避免在旧节点已失效时通过死循环代理去拉取新订阅。',
+        '检查机场面板是否更换了最新订阅域名，尝试复制“通用订阅”或开启机场面板提供的“代理拉取”。',
+        '在客户端设置中确认未将订阅请求强制走代理，或切换手机热点测试是否被本地宽带 DNS 拦截。',
+      ],
+      link: '/articles/clash-subscription-update-fail/',
+      linkLabel: '查看《Clash 订阅更新失败解决方法》→',
+    },
+    'timeout': {
+      title: '全部节点显示 Timeout（超时）排查',
+      steps: [
+        '校准设备系统时间（误差超过 60 秒会导致 Trojan / VLESS / VMess TLS 握手直接失败）。',
+        '更新一次订阅，确认机场套餐未到期或本月流量未用尽（注意部分机场存在高倍率节点）。',
+        '切换本地网络环境（如从公司内网切换到手机 4G/5G），排查防火墙端口封锁。',
+      ],
+      link: '/articles/airport-node-timeout-fix/',
+      linkLabel: '查看《机场节点超时解决方法》→',
+    },
+    'partial': {
+      title: '浏览器可用但命令行 / UWP / 游戏不走代理',
+      steps: [
+        '系统代理仅对遵循 HTTP/SOCKS 环境变量的浏览器有效，终端和部分桌面应用会绕过系统代理。',
+        '在 Clash Verge Rev 中以管理员身份开启“服务模式（Service Mode）”并启用 TUN 模式（虚拟网卡接管）。',
+        '若仅需在终端使用，可临时设置 HTTP_PROXY / HTTPS_PROXY 环境变量。',
+      ],
+      link: '/articles/tun-vs-system-proxy/',
+      linkLabel: '查看《TUN 模式与系统代理的区别》→',
+    },
+    'slow': {
+      title: '晚高峰（20:00–23:00）卡顿丢包排查',
+      steps: [
+        '避开默认高负载地区，优先切换至同区域冷门编号节点或新加坡/日本/台湾节点。',
+        '检查当前订阅是否为普通公网直连或单线中转；晚高峰对跨境稳定性要求高时，建议选择全线 IPLC/IEPL 专线品牌（如边缘节点）。',
+        '在客户端测速中关注实际网页首字节打开时间，而非盲目迷信单次 Ping 值。',
+      ],
+      link: '/articles/evening-peak-congestion-fix/',
+      linkLabel: '查看《晚高峰网络卡顿排查》→',
+    },
+  };
+
+  function renderDiag() {
+    if (!cSel || !sSel || !out) return;
+    const clientName = cSel.options[cSel.selectedIndex].text;
+    const item = stepsMap[sSel.value] ?? stepsMap['sub'];
+    out.innerHTML = `
+      <h2 style="margin:0 0 10px; font-size:1.15rem;">[${clientName}] ${item.title}</h2>
+      <ol style="margin:0 0 14px; padding-left:1.3em;">
+        ${item.steps.map((s) => `<li style="margin-bottom:6px;">${s}</li>`).join('')}
+      </ol>
+      <a href="${item.link}" class="btn btn-sm btn-primary">${item.linkLabel}</a>
+    `;
+  }
+
+  cSel?.addEventListener('change', renderDiag);
+  sSel?.addEventListener('change', renderDiag);
+  renderDiag();
+</script>
+
+<style>
+  .diag-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .diag-field select {
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    font-family: inherit;
+  }
+  .diag-box {
+    padding: 18px;
+    border-radius: var(--radius-md);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+  }
+</style>

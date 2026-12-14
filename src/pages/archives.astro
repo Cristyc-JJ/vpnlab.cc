@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BlogSidebar from '../components/BlogSidebar.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles')).sort((a, b) =>
+  b.data.updatedDate.localeCompare(a.data.updatedDate)
+);
+---
+
+<BaseLayout
+  title="全站文章归档｜网梯实验室"
+  description="按更新时间归档浏览网梯实验室全部 40 篇机场推荐、品牌评测、客户端教程与网络知识文章。"
+  canonicalPath="/archives/"
+>
+  <div class="vp-container">
+    <div class="vp-posts-layout">
+      <div class="vp-posts-main">
+        <div class="card">
+          <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '文章归档' }]} />
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--vp-c-divider);">
+            <h1 style="margin:0; font-size:1.5rem;">2026 年归档</h1>
+            <span class="mono" style="font-size:0.86rem; color:var(--vp-c-text-3);">{articles.length} 篇</span>
+          </div>
+
+          <ul class="vp-archive-list">
+            {
+              articles.map((a) => (
+                <li>
+                  <a href={a.data.category === 'review' && a.data.brandSlug ? `/reviews/${a.data.brandSlug}/` : `/articles/${a.id}/`}>
+                    {a.data.title}
+                  </a>
+                  <span class="mono vp-archive-date">{a.data.updatedDate.slice(5)}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <BlogSidebar />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .vp-archive-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vp-archive-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 0.92rem;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--vp-c-divider);
+  }
+  .vp-archive-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .vp-archive-list a {
+    color: var(--vp-c-text-1);
+  }
+  .vp-archive-list a:hover {
+    color: var(--vp-c-brand-1);
+  }
+  .vp-archive-date {
+    font-size: 0.82rem;
+    color: var(--vp-c-text-3);
+    flex-shrink: 0;
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="机场评测方法与证据等级标准｜网梯实验室"
+  description="网梯实验室机场评测方法：公开展示测试环境、运营商、基础带宽、客户端、延迟丢包、下载上传、晚高峰稳定性、AI流媒体、客服响应及四级证据标准。"
+  canonicalPath="/methodology/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '评测方法' }]} />
+    <span class="section-kicker">METHODOLOGY & EVIDENCE LEVELS</span>
+    <h1>机场评测方法与证据等级标准</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      为避免“云评测”误导读者，网梯实验室严格区分资料来源的证据等级，并公开完整测试指标框架。当前全站 12 家品牌档案均明确标注为<strong>公开资料整理（L2）</strong>，尚未完成连续本地实测前不虚构测速数字。
+    </p>
+
+    <section class="section" style="padding-top: 0;">
+      <h2 class="section-title" style="margin-bottom: 14px;">一、四级证据标准（严格区分信息边界）</h2>
+      <div class="grid-4">
+        <div class="card">
+          <span class="badge">L1 · 官方宣传</span>
+          <h3 style="margin:10px 0 6px; font-size:1.05rem;">服务商面板/文案声明</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-secondary);">来自品牌注册页或介绍文案的宣称（如节点数、IPLC 架构、最大带宽），仅供参考起点。</p>
+        </div>
+        <div class="card" style="border-color: var(--accent-cyan);">
+          <span class="badge badge-cyan">L2 · 资料整理（当前基准）</span>
+          <h3 style="margin:10px 0 6px; font-size:1.05rem;">多源交叉核验档案</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-secondary);">核对官方入口链接、公开套餐价格、优惠码及历史差异并记录核验日期（2026-12-14）。</p>
+        </div>
+        <div class="card">
+          <span class="badge">L3 · 单次体验</span>
+          <h3 style="margin:10px 0 6px; font-size:1.05rem;">短周期节点连通验证</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-secondary);">在单一宽带环境下进行订阅拉取与基础网页连通测试，仅代表当时当刻体验。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-featured">L4 · 独立实测</span>
+          <h3 style="margin:10px 0 6px; font-size:1.05rem;">多时段连续量化测试</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-secondary);">需连续记录运营商、测试次数、晚高峰丢包与吞吐量；未达到 L4 时绝不虚构测速数字。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <h2 class="section-title" style="margin-bottom: 14px;">二、独立实测（L4）完整记录维度规范</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>指标维度</th>
+              <th>记录字段与要求</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>测试环境与日期</strong></td><td>操作系统版本、本地网络拓扑、测试起止日期</td><td>确保数据具备可追溯性与时效边界</td></tr>
+            <tr><td><strong>网络运营商与基础带宽</strong></td><td>电信 / 联通 / 移动及签约上下行带宽（Mbps）</td><td>避免将本地千兆或百兆宽带瓶颈误判为节点速度</td></tr>
+            <tr><td><strong>客户端与内核</strong></td><td>Clash Verge Rev (Mihomo) / Shadowrocket / sing-box</td><td>注明是否开启 TUN 模式或自定义 DNS</td></tr>
+            <tr><td><strong>节点地区与测试次数</strong></td><td>香港 / 日本 / 新加坡 / 美国，单节点不少于 3 次采样</td><td>排除单次突发抖动造成的偶发误差</td></tr>
+            <tr><td><strong>延迟与丢包</strong></td><td>TCPing / URLTest 握手延迟与连续 ICMP/TCP 丢包率</td><td>区分握手延迟与实际传输稳定性</td></tr>
+            <tr><td><strong>下载与上传吞吐</strong></td><td>多线程测速均值与单线程大文件传输表现</td><td>反映 4K 视频缓冲与大文件同步能力</td></tr>
+            <tr><td><strong>晚高峰稳定性</strong></td><td>20:00–23:00 跨网国际出口高峰期连续观察</td><td>检验 IPLC/IEPL 与普通中转的真实抗拥堵差距</td></tr>
+            <tr><td><strong>AI 与流媒体验证</strong></td><td>ChatGPT / Claude / Netflix / YouTube 可访问性与解锁地区</td><td>仅记录测试当期实际状态，不做永久解锁承诺</td></tr>
+            <tr><td><strong>客服响应</strong></td><td>工单提交至首次有效回复耗时</td><td>评估售后处理故障的实际效率</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

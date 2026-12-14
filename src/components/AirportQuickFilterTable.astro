@@ -1,0 +1,234 @@
+---
+import { BRANDS } from '../data/brands';
+
+function getStartTraffic(brand: (typeof BRANDS)[number]): string {
+  const firstPlan = brand.plans[0];
+  return firstPlan?.trafficLabel ?? '以官网为准';
+}
+
+function getBillingCycles(brand: (typeof BRANDS)[number]): string {
+  const cycles = ['月付'];
+  if (brand.hasQuarterly) cycles.push('季付');
+  if (brand.hasHalfYearly) cycles.push('半年付');
+  if (brand.hasYearly) cycles.push('年付');
+  if (brand.hasOneTime) cycles.push('一次性');
+  return cycles.join(' / ');
+}
+
+function getMinTrafficGb(brand: (typeof BRANDS)[number]): number {
+  const gbs = brand.plans.map((p) => p.trafficGb).filter((v): v is number => typeof v === 'number');
+  return gbs.length ? Math.max(...gbs) : 0;
+}
+---
+
+<div class="aqf-wrap" id="airport-quick-filter">
+  <div class="aqf-controls card">
+    <div class="aqf-field">
+      <label for="aqf-price">最低月付预算</label>
+      <select id="aqf-price">
+        <option value="all">全部价格</option>
+        <option value="16">¥16/月 及以下</option>
+        <option value="20">¥20/月 及以下</option>
+        <option value="25">¥25/月 及以下</option>
+      </select>
+    </div>
+    <div class="aqf-field">
+      <label for="aqf-line">线路信息</label>
+      <select id="aqf-line">
+        <option value="all">全部线路</option>
+        <option value="IPLC">全线 IPLC 专线</option>
+        <option value="IEPL">IEPL 企业/冗余专线</option>
+        <option value="BGP+IEPL">BGP + IEPL 混合</option>
+      </select>
+    </div>
+    <div class="aqf-field">
+      <label for="aqf-traffic">可用流量档位</label>
+      <select id="aqf-traffic">
+        <option value="all">不限流量</option>
+        <option value="100">含 100GB/月 以上</option>
+        <option value="300">含 300GB/月 以上</option>
+        <option value="500">含 500GB/月 以上</option>
+      </select>
+    </div>
+    <div class="aqf-field">
+      <label for="aqf-need">使用需求</label>
+      <select id="aqf-need">
+        <option value="all">全部场景</option>
+        <option value="办公">跨境办公 / 学术检索</option>
+        <option value="多设备">多设备 / 家庭共享</option>
+        <option value="轻量">轻量试错 / 备用订阅</option>
+        <option value="大流量">大流量 / 影音同步</option>
+      </select>
+    </div>
+  </div>
+
+  <p class="aqf-count" id="aqf-count">当前匹配 <strong>12</strong> 家品牌（边缘节点为唯一重点主推）</p>
+
+  <div class="table-wrap">
+    <table id="aqf-table">
+      <thead>
+        <tr>
+          <th>品牌名称 & Logo</th>
+          <th>最低套餐价格</th>
+          <th>起步流量</th>
+          <th>付款周期</th>
+          <th>线路信息</th>
+          <th>通用订阅兼容</th>
+          <th>适用场景</th>
+          <th>详情与入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          BRANDS.map((b) => {
+            const maxGb = getMinTrafficGb(b);
+            const effPrice = b.discountedMonthlyStart ?? b.monthlyStartPrice;
+            const needTags = [
+              b.lineCategory === 'IPLC' || b.lineCategory === 'IEPL' ? '办公' : '',
+              b.deviceLimit ? '多设备' : '',
+              effPrice <= 18 ? '轻量' : '',
+              maxGb >= 500 ? '大流量' : '',
+            ]
+              .filter(Boolean)
+              .join(',');
+            return (
+              <tr
+                class={b.isFeatured ? 'aqf-featured-row' : ''}
+                data-price={effPrice}
+                data-line={b.lineCategory}
+                data-maxgb={maxGb}
+                data-needs={needTags}
+              >
+                <td>
+                  <div class="aqf-brand-cell">
+                    <img src={b.logo} alt={`${b.name} Logo`} width="36" height="36" loading="lazy" />
+                    <div>
+                      <a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a>
+                      {b.isFeatured && <span class="badge badge-featured" style="margin-left:6px;">主推</span>}
+                    </div>
+                  </div>
+                </td>
+                <td class="mono">
+                  ¥{b.monthlyStartPrice}/月
+                  {b.discountedMonthlyStart && <div class="aqf-sub">折后 ¥{b.discountedMonthlyStart}</div>}
+                </td>
+                <td class="mono">{getStartTraffic(b)}</td>
+                <td>{getBillingCycles(b)}</td>
+                <td>{b.lineType}</td>
+                <td>
+                  <span class="badge badge-cyan">兼容 Clash / SR</span>
+                  <div class="aqf-sub mono">{b.protocols.join('/')}</div>
+                </td>
+                <td>{b.scenarios.join('、')}</td>
+                <td>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <a href={`/brands/${b.slug}/`} class="btn btn-sm btn-secondary">详情</a>
+                    <a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-sm btn-primary">注册 ↗</a>
+                  </div>
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const pSel = document.getElementById('aqf-price') as HTMLSelectElement | null;
+  const lSel = document.getElementById('aqf-line') as HTMLSelectElement | null;
+  const tSel = document.getElementById('aqf-traffic') as HTMLSelectElement | null;
+  const nSel = document.getElementById('aqf-need') as HTMLSelectElement | null;
+  const countEl = document.getElementById('aqf-count');
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#aqf-table tbody tr'));
+
+  function applyQuickFilter() {
+    const p = pSel?.value ?? 'all';
+    const l = lSel?.value ?? 'all';
+    const t = tSel?.value ?? 'all';
+    const n = nSel?.value ?? 'all';
+    let shown = 0;
+
+    for (const r of rows) {
+      const rp = Number(r.dataset.price ?? '999');
+      const rl = r.dataset.line ?? '';
+      const rgb = Number(r.dataset.maxgb ?? '0');
+      const rn = r.dataset.needs ?? '';
+
+      const ok =
+        (p === 'all' || rp <= Number(p)) &&
+        (l === 'all' || rl === l) &&
+        (t === 'all' || rgb >= Number(t)) &&
+        (n === 'all' || rn.includes(n));
+
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    }
+    if (countEl) {
+      countEl.innerHTML = `当前匹配 <strong>${shown}</strong> / 12 家品牌`;
+    }
+  }
+
+  [pSel, lSel, tSel, nSel].forEach((el) => el?.addEventListener('change', applyQuickFilter));
+</script>
+
+<style>
+  .aqf-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 768px) {
+    .aqf-controls {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .aqf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .aqf-field label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+  .aqf-field select {
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-canvas);
+    font-family: inherit;
+  }
+  .aqf-count {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+  .aqf-brand-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 140px;
+  }
+  .aqf-brand-cell img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #F8FAFC;
+    border: 1px solid var(--border-hairline);
+    flex-shrink: 0;
+  }
+  .aqf-featured-row {
+    background: #F8FBFF;
+  }
+  .aqf-sub {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+</style>

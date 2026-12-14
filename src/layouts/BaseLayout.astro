@@ -1,0 +1,88 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  pagefindIgnore?: boolean;
+  isDocPage?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex = false,
+  ogType = 'website',
+  jsonLd,
+  pagefindIgnore = false,
+  isDocPage = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, 'https://vpnlab.cc').toString();
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: '网梯实验室',
+  url: 'https://vpnlab.cc/',
+  logo: 'https://vpnlab.cc/favicon.svg',
+  description: '网梯实验室提供2026-2027机场推荐、机场品牌数据库、套餐价格对比、梯子与VPN选购指南及客户端教程。',
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: '网梯实验室',
+  url: 'https://vpnlab.cc/',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: 'https://vpnlab.cc/search/?q={search_term_string}',
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const extraSchemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="网梯实验室 RSS" href="/rss.xml" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:site_name" content="网梯实验室" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    {extraSchemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+  </head>
+  <body id="top" class={isDocPage ? 'is-doc-page' : ''}>
+    <Header />
+    <main id="main-content" {...(pagefindIgnore ? {} : { 'data-pagefind-body': '' })}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

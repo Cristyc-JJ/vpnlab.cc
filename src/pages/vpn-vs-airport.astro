@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="机场与VPN的区别：协议、分流、晚高峰稳定性全面对比｜网梯实验室"
+  description="深度对比机场代理订阅与传统商业VPN在传输协议、规则分流、国内网站访问速度、设备限制及月付成本上的核心差异。"
+  canonicalPath="/vpn-vs-airport/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: 'VPN指南', href: '/vpn/' }, { label: '机场与VPN区别' }]} />
+    <span class="section-kicker">ARCHITECTURE COMPARISON</span>
+    <h1>机场与传统 VPN 的核心区别</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      买前先分清“代理机场”和“传统 VPN”，能帮你避免 80% 的客户端兼容与访问降速踩坑。
+    </p>
+
+    <div class="table-wrap" style="margin-bottom: 24px;">
+      <table>
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>机场代理订阅（Clash / Shadowrocket）</th>
+            <th>传统商业 VPN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>核心协议栈</strong></td>
+            <td>Shadowsocks / Trojan / VLESS / Hysteria2</td>
+            <td>OpenVPN / WireGuard / IKEv2</td>
+          </tr>
+          <tr>
+            <td><strong>传输路径</strong></td>
+            <td>常见 IPLC / IEPL 专线或国内 BGP 中转</td>
+            <td>多数为客户端直接连接海外公网服务器</td>
+          </tr>
+          <tr>
+            <td><strong>规则分流</strong></td>
+            <td>原生支持规则集（国内直连、海外走节点）</td>
+            <td>多为全局接管，部分仅支持基础应用白名单</td>
+          </tr>
+          <tr>
+            <td><strong>设备数量限制</strong></td>
+            <td>多数专线机场不限设备或放宽多端同时在线</td>
+            <td>通常严格限制 3–10 台设备</td>
+          </tr>
+          <tr>
+            <td><strong>价格结构</strong></td>
+            <td>按月/年流量阶梯计费（主流 ¥15–¥35/月）</td>
+            <td>不限流量但单月订阅价高，长年付捆绑明显</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <a href="/articles/airport-vs-vpn-scenarios/" class="btn btn-primary">阅读深度文章：《机场与VPN的区别及使用场景》 →</a>
+  </div>
+</BaseLayout>

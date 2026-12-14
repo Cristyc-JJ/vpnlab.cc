@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="站内搜索｜网梯实验室"
+  description="在网梯实验室全站检索机场品牌、套餐价格、客户端教程与网络知识文章。"
+  canonicalPath="/search/"
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '站内搜索' }]} />
+    <span class="section-kicker">PAGEFIND FULL-TEXT SEARCH</span>
+    <h1>全站内容检索</h1>
+    <p class="section-desc" style="margin-bottom: 20px;">
+      输入机场品牌名（如：边缘节点、极连云）、客户端名称（如：Clash Verge Rev、Shadowrocket）或技术关键词（如：IPLC、流量倍率）。
+    </p>
+
+    <div class="card">
+      <div id="pagefind-search-container"></div>
+    </div>
+  </div>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PagefindUI) {
+        new window.PagefindUI({
+          element: '#pagefind-search-container',
+          showSubResults: true,
+          showImages: false,
+          translations: {
+            placeholder: '搜索机场品牌、客户端教程、网络知识...',
+            zero_results: '未找到与“[SEARCH_TERM]”相关的内容，请尝试更换关键词。',
+          },
+        });
+      }
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AirportQuickFilterTable from '../components/AirportQuickFilterTable.astro';
+import AirportSelectorWizard from '../components/AirportSelectorWizard.astro';
+import DocTocAside from '../components/DocTocAside.astro';
+import { getBrandBySlug } from '../data/brands';
+
+const edgenova = getBrandBySlug('edgenova')!;
+
+const headings = [
+  { depth: 2, slug: 'edgenova-pick', text: '重点推荐：边缘节点' },
+  { depth: 2, slug: 'quick-filter', text: '机场品牌快速筛选汇总表' },
+  { depth: 2, slug: 'selector-wizard', text: '机场选购交互向导' },
+];
+---
+
+<BaseLayout
+  title="2026-2027机场推荐与快速筛选中心｜网梯实验室"
+  description="2026-2027年机场推荐中心：提供机场快速筛选表（按价格、线路、流量与使用需求筛选）、边缘节点重点推荐、通用订阅兼容性及品牌直达入口。"
+  canonicalPath="/airport/"
+  isDocPage={true}
+>
+  <div class="vp-container">
+    <div class="vp-doc-layout">
+      <div class="vp-doc-main">
+        <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场推荐' }]} />
+        <h1 style="margin:0 0 8px; font-size:clamp(1.45rem, 2.6vw, 1.9rem);">2026-2027 机场推荐与快速筛选中心</h1>
+        <p class="section-desc" style="margin-bottom:20px;">
+          面向日常办公、学术检索、AI 工具与流媒体场景的机场推荐枢纽。全站唯一重点主推品牌为<strong>边缘节点</strong>，其余 11 家按固定顺序收录对比。
+        </p>
+
+        <section id="edgenova-pick" style="margin-bottom: 28px;">
+          <h2 style="font-size:1.2rem; margin:0 0 12px;">核心主推：边缘节点（全线 IPLC 专线）</h2>
+          <article class="card" style="border-left: 3px solid var(--vp-c-brand-1);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; align-items:center;">
+              <div style="display:flex; gap:12px; align-items:center;">
+                <img src={edgenova.logo} alt="边缘节点 Logo" width="48" height="48" style="border-radius:10px; border:1px solid var(--vp-c-divider);" />
+                <div>
+                  <h3 style="margin:0; font-size:1.08rem;">{edgenova.name} · {edgenova.positioning}</h3>
+                  <p style="margin:4px 0 0; color:var(--vp-c-text-2); font-size:0.88rem;">
+                    月付最低 ¥15 起 · 极界·标准套餐 120GB/月 ¥22（8折码 <code class="mono">xk808</code>） · 1x 倍率 · 不限设备
+                  </p>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="/brands/edgenova/" class="btn btn-secondary btn-sm">品牌档案</a>
+                <a href="/reviews/edgenova/" class="btn btn-secondary btn-sm">深度评测</a>
+                <a href={edgenova.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">
+                  官方注册入口 ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="quick-filter" style="margin-bottom: 28px;">
+          <h2 style="font-size:1.2rem; margin:0 0 12px;">12 家机场品牌汇总与快速筛选表</h2>
+          <AirportQuickFilterTable />
+        </section>
+
+        <section id="selector-wizard">
+          <h2 style="font-size:1.2rem; margin:0 0 12px;">机场选购向导</h2>
+          <AirportSelectorWizard />
+        </section>
+      </div>
+
+      <DocTocAside
+        headings={headings}
+        extraTitle="唯一重点商业主推：边缘节点"
+        extraHref={edgenova.registerUrl}
+        extraLabel="前往边缘节点官网 ↗"
+      />
+    </div>
+  </div>
+</BaseLayout>

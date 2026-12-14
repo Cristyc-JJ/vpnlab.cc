@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="免责声明｜网梯实验室"
+  description="网梯实验室（vpnlab.cc）免责声明：商业推广披露、数据核验时效与合规使用提醒。"
+  canonicalPath="/disclaimer/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '免责声明' }]} />
+    <span class="section-kicker">DISCLAIMER</span>
+    <h1>免责声明</h1>
+    <div class="card prose" style="max-width:none; margin-top:16px;">
+      <p>1. <strong>合规使用：</strong>本站所有客户端配置教程与网络知识仅用于合法合规的跨境开发、学术文献检索、企业远程办公与网络技术研究。</p>
+      <p>2. <strong>商业披露：</strong>本站部分外链包含推荐识别参数（其中<strong>边缘节点</strong>为全站唯一重点商业主推），但我们坚持如实标注核验日期、不虚构未公开测试数据。</p>
+      <p>3. <strong>交易风险：</strong>任何第三方数字订阅服务均存在价格调整或服务变更可能，请优先选择月付小额试错并遵守当地法律法规。</p>
+    </div>
+  </div>
+</BaseLayout>

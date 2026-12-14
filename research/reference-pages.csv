@@ -1,0 +1,23 @@
+url,page_type,title,h1,nav_group,notes
+https://www.ermao.net/,home,2026年机场VPN与科学上网教程 | 二毛,(none - h3 cards),首页,3篇置顶+时间流15篇/页+右侧边栏(作者/分类/标签/归档/热榜)
+https://www.ermao.net/posts/vpn/,pillar,2026机场推荐与VPN评测：套餐价格、节点订阅与风险对比 | 二毛,2026机场推荐与VPN评测：套餐价格、节点订阅与风险对比,置顶支柱页,7244字/53张表/71家机场/58个内链/FAQPage Schema
+https://www.ermao.net/airport/,directory,2026年热门翻墙机场推荐 | 二毛,2026年热门翻墙机场推荐,翻墙工具->机场推荐,快速筛选(价格/流量/线路/通用订阅/适用人群/风险状态)
+https://www.ermao.net/article/fanqiang-tools/,hub,2026 翻墙工具推荐：Clash、小火箭、v2rayNG 下载与配置 | 二毛,2026 翻墙工具推荐...,翻墙工具->工具汇总,Win/Mac/Linux/Android/iOS 客户端下载导航
+https://www.ermao.net/connection-help/,tool,Clash / Shadowrocket 连接排错：订阅、超时与规则问题 | 二毛,Clash / Shadowrocket 连接排错...,独立工具页,按客户端与故障现象交互筛选排错
+https://www.ermao.net/review-methodology/,trust,机场评测方法与证据标准 | 二毛,机场评测方法与证据标准,更多->关于与评测方法,A/B/C/D 四级证据标准与测试指标说明
+https://www.ermao.net/scamvpn/jichang-paolu-huizong/,warning,⚠️2025-2026翻墙机场跑路汇总（持续更新） | 二毛,⚠️2025-2026翻墙机场跑路汇总（持续更新）,置顶风险页,跑路/高危名单+证据页+征兆分析
+https://www.ermao.net/article/jichang-subscription-guide/,guide,2026翻墙机场订阅指南：Clash节点购买、导入与机场推荐 | 二毛,2026翻墙机场订阅指南...,文档,5551字/新手购买与导入指导
+https://www.ermao.net/article/choose-good-airport/,guide,2026年怎么选VPN机场？科学上网翻墙机场避坑与防跑路指南 | 二毛,2026年怎么选VPN机场？...,文档,3418字/三天评估法
+https://www.ermao.net/blog/flybit/,review,2026 flybit机场评测 | 二毛,2026 flybit机场评测...,机场推荐,标准单品牌评测+套餐表+FAQPage
+https://www.ermao.net/blog/wangwang-airport/,review,2026 浪网机场推荐 | 二毛,2026 浪网机场推荐...,机场推荐,单品牌评测+购买教程+FAQPage
+https://www.ermao.net/article/0gematwc/,tutorial,Clash Verge Rev 下载与安装 | 二毛,Clash Verge Rev 下载与安装...,翻墙工具,Windows/macOS/Linux
+https://www.ermao.net/article/eh8f4n86/,tutorial,Clash for Android 下载与安装 | 二毛,Clash for Android 下载与安装...,翻墙工具,Android
+https://www.ermao.net/blog/clashmi/,tutorial,iOS Clash Mi 使用教程 | 二毛,iOS Clash Mi 使用教程...,翻墙工具,iOS免费客户端
+https://www.ermao.net/article/z747kgjd/,tutorial,Shadowrocket（小火箭）下载安装与节点订阅教程 | 二毛,Shadowrocket（小火箭）...,翻墙工具,iOS核心客户端
+https://www.ermao.net/blog/categories/,taxonomy,分类 | 二毛,(none - h2),侧边栏,9个一级分类/178篇文章
+https://www.ermao.net/blog/tags/,taxonomy,标签 | 二毛,(none - h2),侧边栏,高频标签聚合
+https://www.ermao.net/blog/archives/,taxonomy,归档 | 二毛,(none),更多->归档,按年份倒序181篇
+https://www.ermao.net/about/,trust,关于二毛与本站 | 二毛,关于二毛与本站,更多->关于,E-E-A-T信息页
+https://www.ermao.net/editorial-policy/,trust,编辑政策 | 二毛,编辑政策,页脚,编辑与资料分级规则
+https://www.ermao.net/affiliate-disclosure/,trust,商业合作与推广链接披露 | 二毛,商业合作与推广链接披露,页脚,商业合作透明披露
+https://www.ermao.net/corrections/,trust,更正 | 二毛,更正,页脚,内容纠错机制

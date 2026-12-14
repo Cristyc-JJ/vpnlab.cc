@@ -1,0 +1,403 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogSidebar from '../components/BlogSidebar.astro';
+import { getBrandBySlug, BRANDS } from '../data/brands';
+import { getCollection } from 'astro:content';
+
+const edgenova = getBrandBySlug('edgenova')!;
+const allArticles = (await getCollection('articles')).sort((a, b) =>
+  b.data.updatedDate.localeCompare(a.data.updatedDate)
+);
+
+const homeFaqs = [
+  {
+    q: '2026-2027 年新手选择机场推荐，最稳妥的起步方式是什么？',
+    a: '优先选择支持月付、公开线路架构（IPLC/IEPL 或三网优化 BGP）且流量倍率为 1x 的品牌，先购买一个月标准套餐测试本地宽带运营商体验，确认稳定后再考虑长周期档位。',
+  },
+  {
+    q: '边缘节点为什么是网梯实验室重点推荐的机场品牌？',
+    a: '边缘节点公开标注全线 IPLC 专线架构、200+ 节点、1x 倍率且不限设备数量，标准月付 ¥22（120GB/月）配合公开优惠码 xk808 折后约 ¥17.6/月，同时支持主流 V2Ray/Trojan/Shadowsocks 客户端。',
+  },
+  {
+    q: '机场和传统 VPN 有什么核心区别？',
+    a: '传统海外 VPN 多采用通用加密隧道协议并按月/年捆绑固定设备数；而“机场”是基于 Clash/Mihomo、sing-box 等代理客户端的节点订阅服务，支持规则分流（国内直连、海外代理）和专线中转。',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '网梯实验室 12 家机场品牌档案',
+  itemListElement: BRANDS.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    url: `https://vpnlab.cc/brands/${b.slug}/`,
+  })),
+};
+
+const PAGE_SIZE = 10;
+const totalPages = Math.ceil(allArticles.length / PAGE_SIZE);
+---
+
+<BaseLayout
+  title="2026-2027机场推荐与梯子指南｜网梯实验室 - 看懂机场，选对网络"
+  description="网梯实验室（vpnlab.cc）提供2026-2027机场推荐、12家机场品牌数据库、套餐价格对比、独立评测、梯子推荐、VPN指南、Clash/Shadowrocket客户端教程与网络知识库。"
+  canonicalPath="/"
+  jsonLd={[faqSchema, itemListSchema]}
+>
+  <div class="vp-container">
+    <div class="vp-posts-layout">
+      <!-- 左侧文章与推荐主栏 (810px) -->
+      <div class="vp-posts-main">
+        <!-- 紧凑博客顶部导览 -->
+        <section class="card vp-home-intro">
+          <div class="vp-intro-head">
+            <h1>2026-2027 机场推荐与梯子指南</h1>
+            <span class="badge badge-cyan mono">核验 {edgenova.verifiedDate}</span>
+          </div>
+          <p class="vp-intro-desc">
+            网梯实验室（vpnlab.cc）专注于机场品牌评测、套餐价格对比、梯子与 VPN 选购指南、客户端配置教程与风险观察。
+          </p>
+          <div class="vp-intro-links">
+            <a href="/airport/">机场推荐中心</a>
+            <a href="/brands/">12 家品牌库</a>
+            <a href="/price/">套餐价格表</a>
+            <a href="/ranking/">机场排行榜</a>
+            <a href="/tizi/">梯子推荐</a>
+            <a href="/vpn/">VPN 指南</a>
+            <a href="/tutorials/windows/">Windows/Mac 教程</a>
+            <a href="/tutorials/android/">Android 教程</a>
+            <a href="/tutorials/ios/">iOS 教程</a>
+            <a href="/knowledge/">网络知识库</a>
+          </div>
+        </section>
+
+        <!-- TOP 1: 唯一重点商业主推 — 边缘节点 -->
+        <article class="card vp-post-item vp-featured-post">
+          <div class="vp-post-body">
+            <h3>
+              <span class="vp-sticky-badge">TOP</span>
+              <a href="/brands/edgenova/">边缘节点重点推荐：全线 IPLC 专线、月付 ¥15 起与 8 折码 xk808</a>
+            </h3>
+            <div class="vp-post-meta">
+              <span>分类：<a href="/brands/">机场品牌库</a> / 唯一重点主推</span>
+              <span class="mono">IPLC 专线 · 200+ 节点 · 1x 倍率 · 不限设备</span>
+              <span class="mono">{edgenova.verifiedDate}</span>
+            </div>
+            <p class="vp-post-excerpt">{edgenova.summary}</p>
+            <div class="vp-post-actions">
+              <a href="/brands/edgenova/" class="btn btn-sm btn-secondary">品牌档案</a>
+              <a href="/reviews/edgenova/" class="btn btn-sm btn-secondary">独立评测</a>
+              <a href={edgenova.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-sm btn-primary">
+                边缘节点官方入口 ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- TOP 2: 机场推荐支柱指南 -->
+        <article class="card vp-post-item">
+          <div class="vp-post-body">
+            <h3>
+              <span class="vp-sticky-badge">TOP</span>
+              <a href="/articles/2026-2027-airport-guide/">2026-2027 机场推荐完整指南：线路架构、套餐价格与选购避坑</a>
+            </h3>
+            <div class="vp-post-meta">
+              <span>分类：<a href="/categories/">支柱指南</a></span>
+              <span>约 9,900 字 · 阅读 20 分钟</span>
+              <span class="vp-tag">机场推荐</span>
+              <span class="vp-tag">IPLC专线</span>
+              <span class="mono">2026-12-14</span>
+            </div>
+            <p class="vp-post-excerpt">
+              系统拆解 IPLC/IEPL 专线与 BGP 中转差异、月付试错原则、流量倍率陷阱，并附 12 家收录品牌横向对比表。
+            </p>
+          </div>
+        </article>
+
+        <!-- TOP 3: 机场风险预警中心 -->
+        <article class="card vp-post-item vp-warn-post">
+          <div class="vp-post-body">
+            <h3>
+              <span class="vp-sticky-badge is-warn">风险提醒</span>
+              <a href="/risk-warning/">机场风险预警与异常观察中心（持续更新）</a>
+            </h3>
+            <div class="vp-post-meta">
+              <span>分类：<a href="/risk-warning/">风险观察</a></span>
+              <span class="vp-tag">官网异常</span>
+              <span class="vp-tag">订阅排查</span>
+              <span class="mono">{edgenova.verifiedDate}</span>
+            </div>
+            <p class="vp-post-excerpt">
+              整理 2025–2026 年外部已停服、失联与高危异常机场观察名单（CAC、奈云、洞墙、蜜糖云等 14 项）及防跑路止损指南，本站主推与收录品牌均不在异常名单内。
+            </p>
+          </div>
+        </article>
+
+        <!-- 12 家机场品牌汇总快览表 -->
+        <section class="card vp-post-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h2 style="margin:0; font-size:1.12rem;">12 家收录机场品牌汇总（固定档案顺序 01–12）</h2>
+            <a href="/airport/" style="font-size:0.85rem;">前往机场快速筛选表 →</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>序号</th>
+                  <th>品牌</th>
+                  <th>线路架构</th>
+                  <th>月付起步</th>
+                  <th>优惠码</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  BRANDS.map((b) => (
+                    <tr>
+                      <td class="mono">#{String(b.order).padStart(2, '0')}</td>
+                      <td>
+                        <a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a>
+                        {b.isFeatured && <span class="badge badge-featured" style="margin-left:6px;">主推</span>}
+                      </td>
+                      <td>{b.lineCategory}</td>
+                      <td class="mono">¥{b.monthlyStartPrice}/月</td>
+                      <td class="mono">{b.couponCode ?? '-'}</td>
+                      <td>
+                        <a href={`/brands/${b.slug}/`}>档案</a> ·{' '}
+                        <a href={`/reviews/${b.slug}/`}>评测</a> ·{' '}
+                        <a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow">官网 ↗</a>
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 最新文章分页流（每页 10 篇，覆盖全站 40 篇） -->
+        <div id="home-post-stream" class="vp-post-stream">
+          {
+            allArticles.map((post, idx) => {
+              const pageNum = Math.floor(idx / PAGE_SIZE) + 1;
+              const chars = (post.body ?? '').replace(/\s+/g, '').length;
+              const mins = Math.max(3, Math.ceil(chars / 450));
+              const href = post.data.category === 'review' && post.data.brandSlug
+                ? `/reviews/${post.data.brandSlug}/`
+                : `/articles/${post.id}/`;
+              return (
+                <article
+                  class="card vp-post-item vp-stream-item"
+                  data-page={pageNum}
+                  style={pageNum > 1 ? 'display:none;' : ''}
+                >
+                  <div class="vp-post-body">
+                    <h3><a href={href}>{post.data.title}</a></h3>
+                    <div class="vp-post-meta">
+                      <span>分类：{post.data.categoryLabel}</span>
+                      <span>约 {chars.toLocaleString()} 字 · 大约 {mins} 分钟</span>
+                      {post.data.keywords.slice(0, 3).map((kw) => <span class="vp-tag">{kw}</span>)}
+                      <span class="mono">{post.data.updatedDate}</span>
+                    </div>
+                    <p class="vp-post-excerpt">{post.data.description}</p>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+
+        <!-- Plume 风格底部分页器 -->
+        <nav class="vp-pagination" aria-label="文章分页导航" id="home-pagination">
+          {
+            Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+              <button
+                type="button"
+                class={`vp-page-btn ${p === 1 ? 'is-active' : ''}`}
+                data-goto={p}
+              >
+                {p}
+              </button>
+            ))
+          }
+          <a href="/archives/" class="vp-page-link">全部归档 →</a>
+        </nav>
+
+        <!-- 底部 FAQ 卡片 -->
+        <section class="card">
+          <h2 style="margin:0 0 12px; font-size:1.15rem;">常见问题 (FAQ)</h2>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            {
+              homeFaqs.map((f) => (
+                <details open>
+                  <summary style="font-weight:600; cursor:pointer;">{f.q}</summary>
+                  <p style="margin:6px 0 0; font-size:0.9rem; color:var(--vp-c-text-2);">{f.a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </section>
+      </div>
+
+      <!-- 右侧边栏 (270px) -->
+      <BlogSidebar />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const pageBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#home-pagination .vp-page-btn'));
+  const streamItems = Array.from(document.querySelectorAll<HTMLElement>('#home-post-stream .vp-stream-item'));
+
+  pageBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.goto;
+      pageBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      streamItems.forEach((el) => {
+        el.style.display = el.dataset.page === target ? '' : 'none';
+      });
+      document.getElementById('home-post-stream')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+<style>
+  .vp-home-intro h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+    line-height: 1.3;
+  }
+  .vp-intro-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .vp-intro-desc {
+    margin: 0 0 12px;
+    font-size: 0.92rem;
+    color: var(--vp-c-text-2);
+  }
+  .vp-intro-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 0.85rem;
+    padding-top: 10px;
+    border-top: 1px solid var(--vp-c-divider);
+  }
+
+  .vp-post-item h3 {
+    margin: 0 0 8px;
+    font-size: 1.12rem;
+    line-height: 1.4;
+  }
+  .vp-post-item h3 a {
+    color: var(--vp-c-text-1);
+  }
+  .vp-post-item h3 a:hover {
+    color: var(--vp-c-brand-1);
+  }
+  .vp-featured-post {
+    border-left: 3px solid var(--vp-c-brand-1);
+  }
+  .vp-warn-post {
+    border-left: 3px solid var(--vp-c-warn);
+  }
+  .vp-sticky-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--vp-c-teal-soft);
+    color: var(--vp-c-teal);
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .vp-sticky-badge.is-warn {
+    background: var(--vp-c-warn-soft);
+    color: #92400e;
+  }
+  .vp-post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: 0.8rem;
+    color: var(--vp-c-text-3);
+    margin-bottom: 8px;
+  }
+  .vp-tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--vp-c-bg-soft);
+    border: 1px solid var(--vp-c-divider);
+    color: var(--vp-c-text-2);
+    font-size: 0.75rem;
+  }
+  .vp-post-excerpt {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--vp-c-text-2);
+    line-height: 1.65;
+  }
+  .vp-post-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .vp-post-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .vp-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-block: 10px;
+  }
+  .vp-page-btn,
+  .vp-page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid var(--vp-c-divider);
+    background: var(--vp-c-bg);
+    color: var(--vp-c-text-1);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none !important;
+  }
+  .vp-page-btn.is-active {
+    background: var(--vp-c-brand-1);
+    border-color: var(--vp-c-brand-1);
+    color: #ffffff;
+  }
+</style>

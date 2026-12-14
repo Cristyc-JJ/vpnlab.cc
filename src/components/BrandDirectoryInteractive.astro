@@ -1,0 +1,338 @@
+---
+import { BRANDS } from '../data/brands';
+---
+
+<div class="brand-dir" id="brand-directory-widget">
+  <div class="filter-bar card">
+    <div class="filter-field">
+      <label for="brand-search-input">搜索机场品牌</label>
+      <input
+        id="brand-search-input"
+        type="search"
+        placeholder="输入品牌名，如：边缘节点、极连云、光年梯..."
+        autocomplete="off"
+      />
+    </div>
+    <div class="filter-field">
+      <label for="brand-line-filter">线路架构</label>
+      <select id="brand-line-filter">
+        <option value="all">全部线路</option>
+        <option value="IPLC">IPLC 专线</option>
+        <option value="IEPL">IEPL 专线</option>
+        <option value="BGP+IEPL">BGP + IEPL</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="brand-protocol-filter">支持协议</label>
+      <select id="brand-protocol-filter">
+        <option value="all">全部协议</option>
+        <option value="Shadowsocks">Shadowsocks</option>
+        <option value="Trojan">Trojan</option>
+        <option value="V2Ray">V2Ray</option>
+        <option value="VLESS">VLESS</option>
+        <option value="Hysteria2">Hysteria2</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="brand-budget-filter">月付起步预算</label>
+      <select id="brand-budget-filter">
+        <option value="all">不限预算</option>
+        <option value="18">¥18/月 及以下</option>
+        <option value="22">¥22/月 及以下</option>
+        <option value="25">¥25/月 及以下</option>
+      </select>
+    </div>
+  </div>
+
+  <p class="result-count" id="brand-result-count">
+    共收录 <strong>12</strong> 家机场品牌（按固定档案编号 01–12 排序，边缘节点为唯一重点主推）
+  </p>
+
+  <div class="brand-grid" id="brand-cards-grid">
+    {
+      BRANDS.map((brand) => (
+        <article
+          class={`card brand-card ${brand.isFeatured ? 'is-featured' : ''}`}
+          data-name={brand.name.toLowerCase()}
+          data-slug={brand.slug}
+          data-line={brand.lineCategory}
+          data-protocols={brand.protocols.join(',')}
+          data-price={brand.monthlyStartPrice}
+        >
+          <div class="brand-card-top">
+            <div class="brand-id">
+              <img
+                src={brand.logo}
+                alt={`${brand.name} Logo`}
+                width="44"
+                height="44"
+                loading="lazy"
+                class="brand-logo-img"
+              />
+              <div>
+                <div class="brand-title-row">
+                  <span class="mono brand-order">#{String(brand.order).padStart(2, '0')}</span>
+                  <h3>
+                    <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+                  </h3>
+                </div>
+                <p class="brand-line">{brand.lineType}</p>
+              </div>
+            </div>
+            {brand.isFeatured ? (
+              <span class="badge badge-featured">重点主推</span>
+            ) : (
+              <span class="badge">{brand.lineCategory}</span>
+            )}
+          </div>
+
+          <p class="brand-summary">{brand.summary}</p>
+
+          <dl class="brand-specs">
+            <div>
+              <dt>月付起步</dt>
+              <dd class="mono">
+                ¥{brand.monthlyStartPrice}/月
+                {brand.discountedMonthlyStart ? `（折后¥${brand.discountedMonthlyStart}）` : ''}
+              </dd>
+            </div>
+            <div>
+              <dt>节点规模</dt>
+              <dd>{brand.nodeCountLabel}</dd>
+            </div>
+            <div>
+              <dt>支持协议</dt>
+              <dd class="mono">{brand.protocols.join(' / ')}</dd>
+            </div>
+            <div>
+              <dt>参考优惠码</dt>
+              <dd class="mono">{brand.couponCode ?? '以官网为准'}</dd>
+            </div>
+          </dl>
+
+          <div class="brand-actions">
+            <a href={`/brands/${brand.slug}/`} class="btn btn-secondary btn-sm">
+              品牌档案
+            </a>
+            <a href={`/reviews/${brand.slug}/`} class="btn btn-secondary btn-sm">
+              独立评测
+            </a>
+            <a
+              href={brand.registerUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class={`btn btn-sm ${brand.isFeatured ? 'btn-primary' : 'btn-cyan'}`}
+            >
+              官方入口 ↗
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const searchInput = document.getElementById('brand-search-input') as HTMLInputElement | null;
+  const lineSelect = document.getElementById('brand-line-filter') as HTMLSelectElement | null;
+  const protoSelect = document.getElementById('brand-protocol-filter') as HTMLSelectElement | null;
+  const budgetSelect = document.getElementById('brand-budget-filter') as HTMLSelectElement | null;
+  const countEl = document.getElementById('brand-result-count');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#brand-cards-grid .brand-card'));
+
+  function applyBrandFilters() {
+    const q = (searchInput?.value ?? '').trim().toLowerCase();
+    const line = lineSelect?.value ?? 'all';
+    const proto = protoSelect?.value ?? 'all';
+    const budget = budgetSelect?.value ?? 'all';
+    let visible = 0;
+
+    for (const card of cards) {
+      const name = card.dataset.name ?? '';
+      const slug = card.dataset.slug ?? '';
+      const cardLine = card.dataset.line ?? '';
+      const cardProtos = card.dataset.protocols ?? '';
+      const cardPrice = Number(card.dataset.price ?? '999');
+
+      const matchQ = !q || name.includes(q) || slug.includes(q);
+      const matchLine = line === 'all' || cardLine === line;
+      const matchProto = proto === 'all' || cardProtos.includes(proto);
+      const matchBudget = budget === 'all' || cardPrice <= Number(budget);
+
+      const show = matchQ && matchLine && matchProto && matchBudget;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    }
+
+    if (countEl) {
+      countEl.innerHTML = `当前显示 <strong>${visible}</strong> / 12 家机场品牌（固定排序 01–12）`;
+    }
+  }
+
+  searchInput?.addEventListener('input', applyBrandFilters);
+  lineSelect?.addEventListener('change', applyBrandFilters);
+  protoSelect?.addEventListener('change', applyBrandFilters);
+  budgetSelect?.addEventListener('change', applyBrandFilters);
+</script>
+
+<style>
+  .filter-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .filter-bar {
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    }
+  }
+
+  .filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .filter-field label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  .filter-field input,
+  .filter-field select {
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  .result-count {
+    margin: 0 0 16px;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  .brand-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .brand-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .brand-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .brand-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .brand-card.is-featured {
+    border: 2px solid var(--accent-blue);
+    background: linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 42%);
+  }
+
+  .brand-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .brand-id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-logo-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: contain;
+    background: #F8FAFC;
+    border: 1px solid var(--border-hairline);
+    flex-shrink: 0;
+  }
+
+  .brand-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .brand-order {
+    font-size: 0.78rem;
+    color: var(--accent-cyan);
+    font-weight: 700;
+  }
+
+  .brand-title-row h3 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+
+  .brand-title-row h3 a {
+    color: var(--ink-primary);
+  }
+
+  .brand-line {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .brand-summary {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+  }
+
+  .brand-specs {
+    margin: 0;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-canvas);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .brand-specs dt {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .brand-specs dd {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    word-break: break-word;
+  }
+
+  .brand-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

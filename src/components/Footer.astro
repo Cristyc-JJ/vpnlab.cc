@@ -1,0 +1,145 @@
+---
+import BrandLogo from './BrandLogo.astro';
+---
+
+<footer class="vp-footer">
+  <div class="vp-container">
+    <div class="vp-footer-grid">
+      <div>
+        <div class="vp-footer-brand">
+          <BrandLogo size={26} />
+          <strong>网梯实验室</strong>
+          <span class="mono">vpnlab.cc</span>
+        </div>
+        <p class="vp-footer-desc">
+          看懂机场，选对网络。专注于 2026-2027 机场推荐、12 家品牌档案、套餐对比、风险观察与客户端教程。
+        </p>
+      </div>
+
+      <div>
+        <h3>核心导航</h3>
+        <ul>
+          <li><a href="/airport/">机场推荐</a></li>
+          <li><a href="/ranking/">机场排行榜</a></li>
+          <li><a href="/brands/">机场品牌库</a></li>
+          <li><a href="/brands/edgenova/">边缘节点档案</a></li>
+          <li><a href="/price/">套餐价格中心</a></li>
+          <li><a href="/tizi/">梯子推荐</a></li>
+          <li><a href="/vpn/">VPN 指南</a></li>
+          <li><a href="/tutorials/">客户端教程</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>知识与服务</h3>
+        <ul>
+          <li><a href="/knowledge/">网络知识库</a></li>
+          <li><a href="/tools/">工具汇总</a></li>
+          <li><a href="/connection-help/">连接排错</a></li>
+          <li><a href="/risk-warning/">风险预警中心</a></li>
+          <li><a href="/methodology/">评测方法</a></li>
+          <li><a href="/categories/">文章分类</a></li>
+          <li><a href="/archives/">文章归档</a></li>
+          <li><a href="/rss.xml">RSS 订阅</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="vp-footer-bottom">
+      <div class="vp-footer-legal">
+        <a href="/about/">关于我们</a>
+        <a href="/editorial-policy/">编辑规范</a>
+        <a href="/disclosure/">推广披露</a>
+        <a href="/privacy/">隐私政策</a>
+        <a href="/terms/">服务条款</a>
+        <a href="/disclaimer/">免责声明</a>
+        <a href="/corrections/">内容纠错</a>
+        <a href="/updates/">更新记录</a>
+        <a href="/sitemap-index.xml">Sitemap</a>
+      </div>
+      <p class="vp-footer-copy">© 2026 网梯实验室 (vpnlab.cc)</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .vp-footer {
+    background: var(--vp-c-bg);
+    border-top: 1px solid var(--vp-c-divider);
+    color: var(--vp-c-text-2);
+    padding-block: 36px 24px;
+    margin-top: 40px;
+  }
+  .vp-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--vp-c-divider);
+  }
+  @media (min-width: 768px) {
+    .vp-footer-grid {
+      grid-template-columns: 1.3fr 1fr 1fr;
+    }
+  }
+  .vp-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--vp-c-text-1);
+  }
+  .vp-footer-brand span {
+    font-size: 0.75rem;
+    color: var(--vp-c-teal);
+  }
+  .vp-footer-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--vp-c-text-3);
+    line-height: 1.6;
+  }
+  .vp-footer h3 {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+    color: var(--vp-c-text-1);
+  }
+  .vp-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    font-size: 0.85rem;
+  }
+  .vp-footer ul a {
+    color: var(--vp-c-text-2);
+  }
+  .vp-footer-bottom {
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--vp-c-text-3);
+  }
+  @media (min-width: 768px) {
+    .vp-footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+  .vp-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .vp-footer-legal a {
+    color: var(--vp-c-text-3);
+  }
+  .vp-footer-copy {
+    margin: 0;
+  }
+</style>

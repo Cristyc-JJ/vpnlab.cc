@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="隐私政策｜网梯实验室"
+  description="网梯实验室（vpnlab.cc）隐私政策说明：纯静态站点架构，不主动收集用户注册信息或代理订阅数据。"
+  canonicalPath="/privacy/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '隐私政策' }]} />
+    <span class="section-kicker">PRIVACY POLICY</span>
+    <h1>隐私政策</h1>
+    <div class="card prose" style="max-width:none; margin-top:16px;">
+      <p>网梯实验室（vpnlab.cc）采用纯静态网页架构构建，站内不设用户注册系统、评论数据库或个人身份收集表单。</p>
+      <h2>本地计算与站内搜索</h2>
+      <p>本站提供的流量需求计算器、品牌筛选器、横向对比工具与站内搜索均在您的浏览器本地运行，不会将您的预算偏好或搜索关键词上传至第三方服务器。</p>
+      <h2>外部链接说明</h2>
+      <p>点击本站提供的品牌官方入口链接将跳转至对应第三方服务网站，外部站点的隐私条款由其各自运营方独立负责。</p>
+    </div>
+  </div>
+</BaseLayout>

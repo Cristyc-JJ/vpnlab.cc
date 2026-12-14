@@ -1,0 +1,18 @@
+competitor,keyword_cluster,keyword,target_url,notes
+jichangu.wiki,核心词,机场推荐 2026,/,首页聚焦34选15
+jichangu.wiki,榜单词,机场排行榜 2026,/paihang/,包含100分数据分榜与五梯队
+jichangu.wiki,数据库,机场大全 / 机场库,/jichangku/,带Dataset Schema与多维筛选
+jichangu.wiki,价格词,便宜机场推荐 / 性价比机场,/pianyi/ & /xingjiabi/,区分真实月付与年付折算
+jichangu.wiki,场景词,稳定机场推荐,/tuijian/wending/,共14个细分场景页
+jichangu.wiki,风控词,机场跑路预警,/bikeng/,记录异常观察与止损流程
+jichangtizi.net,核心词,机场推荐 / 最佳机场,/recommend/best-airports/,21906字支柱页
+jichangtizi.net,梯子词,梯子推荐,/recommend/best-tizi/,14879字梯子支柱页
+jichangtizi.net,价格词,便宜机场推荐,/cheap-airport/,10466字低价分析
+jichangtizi.net,AI场景,ChatGPT/Claude 机场,/ai-airport/,48125字AI场景长文
+jichangtizi.net,科普词,什么是机场,/what-is-airport/,32440字基础概念
+jichangtizi.net,教程词,Shadowrocket / Clash Verge Rev,/tutorials/shadowrocket/ & /tutorials/clash-verge-rev/,15182字与7693字教程
+eoht.net,汇总词,机场汇总与套餐对比,/serve/airport/summary,56001字符/43家总表
+eoht.net,优惠词,机场优惠码汇总,/serve/airport/coupons,支持复制与筛选
+eoht.net,线路词,IPLC/IEPL/中转对比,/serve/routes/difference,7篇线路专题
+eoht.net,AI词,AI 使用汇总,/ai/*,7篇AI访问路径导流机场
+eoht.net,教程词,客户端教程汇总,/serve/antiwall/summary,14款客户端专题

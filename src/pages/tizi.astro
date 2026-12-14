@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getBrandBySlug } from '../data/brands';
+
+const edgenova = getBrandBySlug('edgenova')!;
+---
+
+<BaseLayout
+  title="2026-2027梯子推荐：好用的稳定梯子与科学上网选购指南｜网梯实验室"
+  description="2026-2027年梯子推荐完整指南：对比电脑梯子、手机梯子、Clash订阅机场与传统VPN的差异，重点推荐边缘节点等专线方案。"
+  canonicalPath="/tizi/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '梯子推荐' }]} />
+    <span class="section-kicker">TIZI GUIDE · 2026-2027</span>
+    <h1>2026-2027 梯子推荐与选购指南</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      在中文语境下，“梯子”通常指用于跨境访问国际网络的代理工具组合（客户端软件 + 节点订阅服务）。选对梯子的关键在于区分传输线路与客户端分流能力。
+    </p>
+
+    <div class="grid-2" style="margin-bottom: 28px;">
+      <article class="card" style="border: 2px solid var(--accent-blue); background: #F8FBFF;">
+        <span class="badge badge-featured">2026-2027 梯子首选主推</span>
+        <h2 style="margin-top: 10px;">边缘节点（IPLC 专线订阅）</h2>
+        <p>全线 IPLC 专线，公开 200+ 节点、1x 倍率且不限设备。月付最低 ¥15 起（极界·标准 120GB/月 ¥22，优惠码 <code class="mono">xk808</code> 8 折），适配电脑与手机全平台 Clash/Shadowrocket 客户端。</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <a href="/brands/edgenova/" class="btn btn-secondary btn-sm">查看品牌档案</a>
+          <a href={edgenova.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">官方注册入口 ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="badge badge-cyan">深度学习专栏</span>
+        <h2 style="margin-top: 10px;">阅读《2026-2027 梯子推荐完整指南》</h2>
+        <p>8000+ 字深度长文，系统拆解手机梯子、电脑梯子、Clash 梯子订阅购买、流量估算与防跑路检查清单。</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <a href="/articles/2026-2027-tizi-guide/" class="btn btn-cyan btn-sm">阅读完整支柱指南 →</a>
+          <a href="/tutorials/" class="btn btn-secondary btn-sm">下载客户端教程</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid-3">
+      <a href="/tutorials/windows/" class="card">
+        <h3>电脑梯子配置（Win/Mac）</h3>
+        <p>推荐 Clash Verge Rev 或 v2rayN，开启规则分流实现国内直连、海外加速。</p>
+      </a>
+      <a href="/tutorials/android/" class="card">
+        <h3>安卓手机梯子配置</h3>
+        <p>推荐 v2rayNG 或 FlClash，支持扫码/剪贴板一键导入机场订阅。</p>
+      </a>
+      <a href="/tutorials/ios/" class="card">
+        <h3>iPhone / iPad 梯子配置</h3>
+        <p>使用 Shadowrocket（小火箭）或 Stash，一次导入多台苹果设备同步管理。</p>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

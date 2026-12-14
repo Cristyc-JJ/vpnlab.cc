@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="商业推广披露与数据来源说明｜网梯实验室"
+  description="网梯实验室（vpnlab.cc）推广披露与数据来源声明：明确唯一重点主推边缘节点，商业顺序与纯客观数据排行榜完全隔离。"
+  canonicalPath="/disclosure/"
+  isDocPage={true}
+>
+  <div class="vp-container" style="padding-block: 28px 56px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '推广披露与数据来源' }]} />
+    <h1 style="margin:0 0 14px;">商业推广披露与数据来源说明</h1>
+    <div class="card prose" style="max-width:none;">
+      <h2>1. 商业推荐披露</h2>
+      <p>本站部分品牌官方入口包含推荐识别参数（`rel="noopener noreferrer nofollow"`），当用户通过该链接注册购买时，本站可能会获得推广佣金。其中，<strong>边缘节点</strong>是网梯实验室全站唯一重点商业主推品牌。</p>
+      <h2>2. 商业顺序与客观数据排序完全隔离</h2>
+      <p>在<a href="/ranking/">机场排行榜</a>与<a href="/price/">套餐价格中心</a>中，<strong>纯数据排序榜单</strong>（如按月付原价、折后月付、每 GB 参考单价、年付起步价排序）严格按照公开数学公式与客观参数执行，不会因为商业合作而人为修改纯数据排名数字。</p>
+      <h2>3. 数据来源声明</h2>
+      <p>全站 12 家品牌档案统一由单一中心数据库驱动，数据来源涵盖品牌官方注册页面与行业公开核验记录（核验基准日期：2026-12-14）。</p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="服务条款｜网梯实验室"
+  description="网梯实验室（vpnlab.cc）服务条款：内容参考性质、第三方链接边界与合理使用说明。"
+  canonicalPath="/terms/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '服务条款' }]} />
+    <span class="section-kicker">TERMS OF SERVICE</span>
+    <h1>服务条款</h1>
+    <div class="card prose" style="max-width:none; margin-top:16px;">
+      <p>访问与使用网梯实验室（vpnlab.cc）即表示您理解并同意以下条款：</p>
+      <ul>
+        <li>本站仅提供网络技术科普、客户端软件配置教程与第三方服务公开信息整理，不直接运营任何跨境代理节点或 VPN 服务。</li>
+        <li>第三方品牌套餐价格、流量配额与优惠码可能随时变动，最终交易条款以您访问对应服务商官方结算页时展示的内容为准。</li>
+        <li>本站原创文章、结构化数据与自主设计的图表受版权保护，未经许可不得批量镜像或整站抄袭。</li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

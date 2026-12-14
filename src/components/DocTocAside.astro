@@ -1,0 +1,327 @@
+---
+import { getCollection } from 'astro:content';
+
+interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: HeadingItem[];
+  extraTitle?: string;
+  extraHref?: string;
+  extraLabel?: string;
+}
+
+const { headings, extraTitle, extraHref, extraLabel } = Astro.props;
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const popularPosts = (await getCollection('articles'))
+  .filter((a) => a.data.category === 'pillar' || a.data.featured)
+  .slice(0, 6);
+---
+
+<!-- Mobile collapsible local-nav TOC bar -->
+<div class="vp-local-nav" id="vp-local-nav">
+  <button type="button" class="vp-local-nav-btn" id="vp-local-toc-toggle" aria-expanded="false">
+    <span>此页内容</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+  <a href="#top" class="vp-back-top">返回顶部 ↑</a>
+  <div class="vp-local-toc-panel" id="vp-local-toc-panel" hidden>
+    <ul>
+      {
+        tocItems.map((h) => (
+          <li class={`depth-${h.depth}`}>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<aside class="vp-doc-aside" aria-label="此页目录与热门导航">
+  <div class="vp-aside-sticky">
+    {
+      tocItems.length > 0 && (
+        <div class="vp-outline-box">
+          <div class="vp-outline-title">此页内容</div>
+          <nav class="vp-outline-nav" aria-label="文章目录">
+            <div class="vp-outline-marker" id="vp-outline-marker"></div>
+            <ul id="vp-outline-list">
+              {
+                tocItems.map((h) => (
+                  <li class={`depth-${h.depth}`}>
+                    <a href={`#${h.slug}`} class="vp-outline-link" data-target={h.slug}>
+                      {h.text}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </div>
+      )
+    }
+
+    {
+      extraHref && (
+        <div class="vp-aside-cta">
+          {extraTitle && <div class="vp-aside-cta-title">{extraTitle}</div>}
+          <a href={extraHref} class="btn btn-primary btn-sm" style="width:100%;">
+            {extraLabel ?? '查看详情 →'}
+          </a>
+        </div>
+      )
+    }
+
+    <div class="vp-aside-popular">
+      <div class="vp-outline-title">热门指南推荐</div>
+      <ul>
+        {
+          popularPosts.map((p, i) => (
+            <li>
+              <span class={`vp-pop-num ${i < 3 ? 'is-top' : ''}`}>{i + 1}</span>
+              <a href={`/articles/${p.id}/`}>{p.data.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</aside>
+
+<script>
+  // Mobile collapsible TOC
+  const toggleBtn = document.getElementById('vp-local-toc-toggle');
+  const panel = document.getElementById('vp-local-toc-panel');
+  if (toggleBtn && panel) {
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      panel.hidden = expanded;
+    });
+    panel.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        panel.hidden = true;
+      });
+    });
+  }
+
+  // Desktop TOC scroll-highlight + vertical marker
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.vp-outline-link'));
+  const marker = document.getElementById('vp-outline-marker');
+  if (links.length > 0) {
+    const targets = links
+      .map((l) => document.getElementById(l.dataset.target ?? ''))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    function setActive(id: string) {
+      let activeEl: HTMLAnchorElement | null = null;
+      links.forEach((l) => {
+        const match = l.dataset.target === id;
+        l.classList.toggle('is-active', match);
+        if (match) activeEl = l;
+      });
+      if (activeEl && marker) {
+        marker.style.top = `${(activeEl as HTMLElement).offsetTop + 4}px`;
+        marker.style.opacity = '1';
+      }
+    }
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible?.target?.id) {
+          setActive(visible.target.id);
+        }
+      },
+      { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+    );
+    targets.forEach((t) => obs.observe(t));
+    if (targets[0]) setActive(targets[0].id);
+  }
+</script>
+
+<style>
+  .vp-local-nav {
+    order: -1;
+    position: sticky;
+    top: var(--vp-nav-height);
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--vp-c-bg);
+    border-bottom: 1px solid var(--vp-c-divider);
+    padding: 8px 16px;
+    margin-inline: -16px;
+    margin-top: -28px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 1024px) {
+    .vp-local-nav {
+      display: none;
+    }
+  }
+  .vp-local-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    padding: 4px 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--vp-c-text-1);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .vp-back-top {
+    font-size: 0.82rem;
+    color: var(--vp-c-text-3);
+  }
+  .vp-local-toc-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 60vh;
+    overflow-y: auto;
+    background: var(--vp-c-bg);
+    border-bottom: 1px solid var(--vp-c-divider);
+    padding: 12px 16px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  }
+  .vp-local-toc-panel ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.86rem;
+  }
+  .vp-local-toc-panel li.depth-3 {
+    padding-left: 14px;
+    font-size: 0.82rem;
+  }
+  .vp-local-toc-panel a {
+    color: var(--vp-c-text-2);
+  }
+
+  .vp-doc-aside {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .vp-doc-aside {
+      display: block;
+    }
+  }
+  .vp-aside-sticky {
+    position: sticky;
+    top: calc(var(--vp-nav-height) + 20px);
+    max-height: calc(100vh - var(--vp-nav-height) - 32px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .vp-outline-box {
+    border-left: 1px solid var(--vp-c-divider);
+    padding-left: 16px;
+    position: relative;
+  }
+  .vp-outline-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--vp-c-text-1);
+    margin-bottom: 8px;
+  }
+  .vp-outline-nav {
+    position: relative;
+  }
+  .vp-outline-marker {
+    position: absolute;
+    left: -17px;
+    top: 4px;
+    width: 2px;
+    height: 18px;
+    background: var(--vp-c-brand-1);
+    opacity: 0;
+    transition: top 0.2s ease, opacity 0.2s ease;
+  }
+  .vp-outline-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .vp-outline-nav li.depth-3 {
+    padding-left: 13px;
+  }
+  .vp-outline-link {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--vp-c-text-3);
+    text-decoration: none !important;
+    padding-block: 2px;
+  }
+  .vp-outline-link:hover,
+  .vp-outline-link.is-active {
+    color: var(--vp-c-brand-1);
+    font-weight: 600;
+  }
+  .vp-aside-cta {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--vp-c-bg-alt);
+    border: 1px solid var(--vp-c-divider);
+  }
+  .vp-aside-cta-title {
+    font-size: 0.82rem;
+    color: var(--vp-c-text-2);
+    margin-bottom: 8px;
+  }
+  .vp-aside-popular {
+    border-left: 1px solid var(--vp-c-divider);
+    padding-left: 16px;
+  }
+  .vp-aside-popular ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .vp-aside-popular li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 0.8rem;
+  }
+  .vp-pop-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--vp-c-text-3);
+    width: 14px;
+    flex-shrink: 0;
+  }
+  .vp-pop-num.is-top {
+    color: #ea580c;
+  }
+  .vp-aside-popular a {
+    color: var(--vp-c-text-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

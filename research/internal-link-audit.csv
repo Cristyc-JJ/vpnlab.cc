@@ -1,0 +1,73 @@
+﻿url,internal_link_count,external_link_count,sample_internal_links
+/articles/2026-2027-airport-guide/,83,0,/brands/edgenova/; /brands/jilianyun/; /brands/lightyear/; /brands/speedworld/; /brands/kosing/; /brands/kuaili/; /methodology/; /disclosure/
+/articles/2026-2027-airport-ranking-compare/,72,0,/brands/edgenova/; /brands/jilianyun/; /brands/lightyear/; /brands/speedworld/; /brands/kuaili/; /brands/kosing/; /methodology/; /disclosure/
+/articles/2026-2027-tizi-guide/,59,0,/brands/edgenova/; /tizi/; /airport/; /tutorials/; /articles/airport-vs-vpn-scenarios/; /brands/edgenova/; /brands/jilianyun/; /brands/lightyear/
+/articles/2026-2027-vpn-guide/,46,0,/brands/edgenova/; /vpn/; /vpn-vs-airport/; /articles/airport-vs-vpn-scenarios/; /brands/edgenova/; /brands/jilianyun/; /brands/lightyear/; /brands/speedworld/
+/articles/airport-billing-cycles-compare/,63,0,/brands/edgenova/; /brands/speedworld/; /brands/jilianyun/; /brands/lightyear/; /methodology/; /disclosure/; /price/; /ranking/
+/articles/airport-node-timeout-fix/,6,0,/articles/what-is-universal-subscription/; /tutorials/; /articles/airport-traffic-multiplier/; /dedicated-line/; /brands/edgenova/; /price/
+/articles/airport-per-gb-cost-guide/,31,0,/brands/edgenova/; /brands/lightyear/; /brands/jilianyun/; /brands/jilianyun/; /brands/edgenova/; /price/; /ranking/; /airport/
+/articles/airport-pre-purchase-safety-check/,5,0,/risk-warning/; /articles/airport-traffic-multiplier/; /connection-help/; /brands/edgenova/; /connection-help/
+/articles/airport-risk-avoidance-pillar/,38,0,/brands/edgenova/; /risk-warning/; /methodology/; /price/; /articles/iplc-iepl-bgp-relay-guide/; /brands/edgenova/; /brands/jilianyun/; /brands/lightyear/
+/articles/airport-scam-risk-check/,3,0,/risk-warning/; /connection-help/; /brands/edgenova/
+/articles/airport-traffic-multiplier/,4,0,/brands/edgenova/; /price/; /dedicated-line/; /tutorials/
+/articles/airport-vs-vpn-scenarios/,42,0,/brands/edgenova/; /vpn-vs-airport/; /articles/2026-2027-vpn-guide/; /knowledge/; /brands/edgenova/; /brands/jilianyun/; /brands/speedworld/; /brands/kosing/
+/articles/android-airport-import/,5,0,/brands/edgenova/; /articles/v2rayng-guide/; /articles/flclash-guide/; /knowledge/; /tutorials/
+/articles/android-connect-fail-fix/,5,0,/articles/android-airport-import/; /articles/v2rayng-guide/; /connection-help/; /risk-warning/; /brands/edgenova/
+/articles/beginner-airport-guide/,15,0,/brands/edgenova/; /brands/kuaili/; /brands/lightyear/; /brands/kosing/; /price/; /ranking/; /airport/; /brands/edgenova/
+/articles/budget-airport-scenarios/,33,0,/brands/kosing/; /brands/lightyear/; /brands/kuaili/; /brands/edgenova/; /brands/lightyear/; /brands/jilianyun/; /brands/kosing/; /brands/edgenova/
+/articles/cheap-airport-price-analysis/,80,0,/brands/edgenova/; /brands/kosing/; /brands/lightyear/; /brands/kuaili/; /brands/jilianyun/; /methodology/; /disclosure/; /price/
+/articles/clash-rules-routing/,5,0,/brands/edgenova/; /articles/mihomo-core-guide/; /articles/tun-vs-system-proxy/; /connection-help/; /tutorials/
+/articles/clash-subscription-update-fail/,7,0,/articles/what-is-airport-subscription/; /articles/what-is-universal-subscription/; /articles/airport-node-timeout-fix/; /tutorials/; /brands/edgenova/; /dedicated-line/; /price/
+/articles/clash-subscription-update/,5,0,/brands/edgenova/; /articles/clash-rules-routing/; /articles/clash-subscription-update-fail/; /connection-help/; /tutorials/
+/articles/clash-verge-connected-no-internet/,4,0,/connection-help/; /articles/tun-vs-system-proxy/; /risk-warning/; /brands/edgenova/
+/articles/clash-verge-rev-guide/,4,0,/brands/edgenova/; /brands/edgenova/; /knowledge/; /tutorials/
+/articles/clash-verge-rev-macos-guide/,5,0,/brands/edgenova/; /brands/edgenova/; /articles/tun-vs-system-proxy/; /tutorials/; /connection-help/
+/articles/direct-relay-vs-dedicated-line/,4,0,/knowledge/; /dedicated-line/; /brands/edgenova/; /brands/lightyear/
+/articles/dns-error-fix/,3,0,/connection-help/; /risk-warning/; /brands/edgenova/
+/articles/evening-peak-congestion-fix/,9,0,/articles/node-latency-packet-loss/; /articles/what-is-bgp-line/; /dedicated-line/; /articles/tun-vs-system-proxy/; /articles/airport-traffic-multiplier/; /tutorials/; /articles/iplc-vs-iepl/; /brands/edgenova/
+/articles/flclash-guide/,4,0,/brands/edgenova/; /articles/android-airport-import/; /knowledge/; /tutorials/
+/articles/hiddify-guide/,5,0,/brands/edgenova/; /brands/edgenova/; /articles/sing-box-guide/; /tutorials/; /connection-help/
+/articles/high-traffic-airport-guide/,22,0,/brands/jilianyun/; /brands/speedworld/; /brands/lightyear/; /brands/edgenova/; /price/; /ranking/; /airport/; /brands/jilianyun/
+/articles/high-value-airport-guide/,26,0,/brands/edgenova/; /brands/lightyear/; /brands/kuaili/; /brands/jilianyun/; /price/; /ranking/; /airport/; /brands/edgenova/
+/articles/hysteria2-protocol/,5,0,/brands/lightyear/; /brands/edgenova/; /dedicated-line/; /knowledge/; /brands/lightyear/
+/articles/iepl-airport-guide/,25,0,/brands/speedworld/; /brands/kosing/; /brands/edgenova/; /price/; /ranking/; /airport/; /brands/speedworld/; /brands/kosing/
+/articles/iphone-airport-import/,5,0,/brands/edgenova/; /articles/shadowrocket-guide/; /articles/stash-guide/; /tutorials/; /knowledge/
+/articles/iphone-import-fail-fix/,5,0,/articles/iphone-airport-import/; /articles/shadowrocket-guide/; /connection-help/; /risk-warning/; /brands/edgenova/
+/articles/iplc-airport-guide/,17,0,/brands/edgenova/; /brands/lightyear/; /brands/jilianyun/; /price/; /ranking/; /airport/; /brands/edgenova/; /brands/jilianyun/
+/articles/iplc-iepl-bgp-relay-guide/,47,0,/brands/edgenova/; /articles/iplc-vs-iepl/; /articles/what-is-bgp-line/; /dedicated-line/; /brands/jilianyun/; /brands/dalaoyun/; /brands/kuaili/; /brands/edgenova/
+/articles/iplc-vs-iepl/,4,0,/dedicated-line/; /brands/edgenova/; /price/; /tutorials/
+/articles/macos-airport-import/,5,0,/brands/edgenova/; /articles/clash-verge-rev-macos-guide/; /articles/stash-guide/; /tutorials/; /connection-help/
+/articles/mihomo-core-guide/,3,0,/brands/edgenova/; /tutorials/; /knowledge/
+/articles/monthly-airport-guide/,34,0,/brands/edgenova/; /brands/kosing/; /brands/lightyear/; /brands/kuaili/; /brands/jilianyun/; /brands/speedworld/; /price/; /ranking/
+/articles/multi-device-airport-guide/,20,0,/brands/edgenova/; /brands/jilianyun/; /brands/kuaili/; /brands/speedworld/; /price/; /ranking/; /airport/; /brands/edgenova/
+/articles/node-latency-packet-loss/,6,0,/tutorials/; /articles/airport-node-timeout-fix/; /articles/what-is-bgp-line/; /dedicated-line/; /brands/edgenova/; /price/
+/articles/review-dalaoyun/,29,0,/brands/dalaoyun/; /brands/; /price/; /brands/edgenova/; /articles/what-is-bgp-line/; /price/; /brands/edgenova/; /brands/jilianyun/
+/articles/review-edgenova/,50,0,/brands/edgenova/; /price/; /ranking/; /methodology/; /articles/stable-airport-selection/; /articles/iplc-vs-iepl/; /articles/what-is-bgp-line/; /articles/evening-peak-congestion-fix/
+/articles/review-huanqiuti/,41,0,/brands/huanqiuti/; /brands/; /price/; /brands/shenxing/; /brands/yunjiexian/; /brands/shandianshu/; /brands/edgenova/; /brands/jilianyun/
+/articles/review-jilianyun/,38,0,/brands/jilianyun/; /price/; /methodology/; /articles/review-edgenova/; /articles/iplc-vs-iepl/; /articles/what-is-bgp-line/; /articles/airport-traffic-multiplier/; /articles/clash-verge-rev-guide/
+/articles/review-kosing/,38,0,/brands/kosing/; /brands/; /price/; /brands/edgenova/; /articles/airport-billing-cycles-compare/; /articles/cheap-airport-price-analysis/; /brands/speedworld/; /brands/edgenova/
+/articles/review-kuaili/,41,0,/brands/kuaili/; /price/; /methodology/; /articles/review-edgenova/; /articles/what-is-bgp-line/; /articles/review-edgenova/; /articles/review-speedworld/; /articles/airport-traffic-multiplier/
+/articles/review-lightyear/,42,0,/brands/lightyear/; /price/; /methodology/; /articles/iplc-vs-iepl/; /articles/review-edgenova/; /articles/review-speedworld/; /articles/review-edgenova/; /articles/review-jilianyun/
+/articles/review-liulianyun/,29,0,/brands/liulianyun/; /brands/; /price/; /articles/clash-verge-rev-guide/; /articles/shadowrocket-guide/; /brands/yunjiexian/; /brands/huanqiuti/; /brands/shandianshu/
+/articles/review-shandianshu/,34,0,/brands/shandianshu/; /brands/; /price/; /brands/yunjiexian/; /brands/huanqiuti/; /articles/airport-traffic-multiplier/; /brands/edgenova/; /brands/lightyear/
+/articles/review-shenxing/,35,0,/brands/shenxing/; /brands/; /price/; /brands/kosing/; /brands/kuaili/; /brands/edgenova/; /price/; /articles/iplc-vs-iepl/
+/articles/review-speedworld/,41,0,/brands/speedworld/; /price/; /methodology/; /articles/review-edgenova/; /articles/review-jilianyun/; /articles/iplc-vs-iepl/; /articles/review-edgenova/; /articles/review-edgenova/
+/articles/review-yunjiexian/,45,0,/brands/yunjiexian/; /brands/; /price/; /brands/edgenova/; /brands/lightyear/; /brands/liulianyun/; /brands/edgenova/; /brands/lightyear/
+/articles/shadowrocket-guide/,4,0,/articles/iphone-airport-import/; /brands/edgenova/; /knowledge/; /tutorials/
+/articles/shadowsocks-protocol/,4,0,/brands/edgenova/; /dedicated-line/; /knowledge/; /brands/lightyear/
+/articles/sing-box-guide/,3,0,/brands/edgenova/; /knowledge/; /tutorials/
+/articles/stable-airport-selection/,65,0,/brands/edgenova/; /brands/jilianyun/; /brands/shandianshu/; /brands/shenxing/; /brands/lightyear/; /methodology/; /disclosure/; /dedicated-line/
+/articles/stable-work-airport-guide/,19,0,/brands/edgenova/; /brands/lightyear/; /brands/jilianyun/; /brands/kosing/; /price/; /ranking/; /airport/; /brands/edgenova/
+/articles/stash-guide/,3,0,/brands/edgenova/; /knowledge/; /tutorials/
+/articles/trojan-protocol/,4,0,/brands/edgenova/; /brands/lightyear/; /dedicated-line/; /knowledge/
+/articles/tun-mode-connect-fail/,5,0,/connection-help/; /articles/tun-vs-system-proxy/; /articles/dns-error-fix/; /risk-warning/; /brands/edgenova/
+/articles/tun-vs-system-proxy/,6,0,/dedicated-line/; /articles/airport-traffic-multiplier/; /tutorials/; /articles/what-is-bgp-line/; /brands/edgenova/; /price/
+/articles/unlimited-time-airport-guide/,19,0,/brands/edgenova/; /brands/jilianyun/; /price/; /ranking/; /airport/; /brands/edgenova/; /brands/jilianyun/; /brands/edgenova/
+/articles/v2rayn-guide/,3,0,/brands/edgenova/; /tutorials/; /knowledge/
+/articles/v2rayng-guide/,4,0,/brands/edgenova/; /articles/android-airport-import/; /knowledge/; /tutorials/
+/articles/vless-protocol/,5,0,/brands/lightyear/; /brands/edgenova/; /brands/lightyear/; /dedicated-line/; /knowledge/
+/articles/what-is-airport-subscription/,6,0,/tutorials/; /articles/what-is-universal-subscription/; /articles/airport-traffic-multiplier/; /brands/edgenova/; /dedicated-line/; /price/
+/articles/what-is-bgp-line/,4,0,/dedicated-line/; /brands/edgenova/; /price/; /tutorials/
+/articles/what-is-universal-subscription/,4,0,/tutorials/; /brands/edgenova/; /dedicated-line/; /price/
+/articles/windows-airport-import/,5,0,/articles/clash-verge-rev-guide/; /articles/v2rayn-guide/; /brands/edgenova/; /tutorials/; /connection-help/
+/articles/yearly-airport-guide/,24,0,/brands/edgenova/; /brands/lightyear/; /brands/jilianyun/; /brands/kosing/; /brands/jilianyun/; /brands/lightyear/; /brands/speedworld/; /price/

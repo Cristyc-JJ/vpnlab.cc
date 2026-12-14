@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="关于我们｜网梯实验室"
+  description="了解网梯实验室（vpnlab.cc）的定位、编辑原则、品牌档案核验标准与内容结构。"
+  canonicalPath="/about/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '关于我们' }]} />
+    <span class="section-kicker">ABOUT US</span>
+    <h1>关于网梯实验室</h1>
+    <div class="card prose" style="max-width:none; margin-top:16px;">
+      <p><strong>网梯实验室（vpnlab.cc）</strong>是一个专注于机场推荐、机场品牌数据库、套餐价格对比、梯子推荐、VPN 选购指南、客户端教程与网络线路知识的中文技术编辑部站点。</p>
+      <p>品牌口号：<strong>看懂机场，选对网络。</strong></p>
+      <h2>我们的核心工作方式</h2>
+      <ul>
+        <li><strong>统一品牌档案：</strong>固定收录 12 家机场品牌，严格区分“唯一重点主推（边缘节点）”与数据库客观档案。</li>
+        <li><strong>透明价格呈现：</strong>按月付、季付、半年付、年付、一次性分列真实结算价格，并标注核验日期。</li>
+        <li><strong>实用技术教程：</strong>覆盖 Windows、macOS、Android、iOS 主流代理客户端配置与网络故障排查。</li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

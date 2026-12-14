@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="2026-2027机场订阅指南：购买、导入客户端与避坑全流程｜网梯实验室"
+  description="新手机场订阅完整指南：从理解什么是机场订阅、挑选月付专线品牌（如边缘节点）、计算流量配额到Windows/macOS/Android/iOS客户端一键导入。"
+  canonicalPath="/subscription-guide/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场订阅指南' }]} />
+    <span class="section-kicker">SUBSCRIPTION WORKFLOW</span>
+    <h1>机场订阅指南：从零到稳定联网的四步流程</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      机场本身不等于软件，而是一串包含服务器节点配置与加密参数的“订阅链接”。掌握以下四步，即可在任意设备完成配置。
+    </p>
+
+    <div class="grid-2" style="margin-bottom: 24px;">
+      <article class="card">
+        <span class="badge badge-cyan mono">STEP 01</span>
+        <h2 style="margin:8px 0 6px; font-size:1.15rem;">选定月付专线订阅</h2>
+        <p style="font-size:0.9rem; color:var(--ink-secondary);">新手优先选择支持月付、1x 倍率且采用 IPLC/IEPL 专线的品牌（如<a href="/brands/edgenova/">边缘节点</a> 月付 ¥15 起，极界·标准 120GB/月 ¥22，优惠码 <code class="mono">xk808</code>）。</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-cyan mono">STEP 02</span>
+        <h2 style="margin:8px 0 6px; font-size:1.15rem;">安装对应平台客户端</h2>
+        <p style="font-size:0.9rem; color:var(--ink-secondary);">桌面端推荐 <a href="/articles/clash-verge-rev-guide/">Clash Verge Rev</a>，安卓推荐 <a href="/articles/v2rayng-guide/">v2rayNG</a> / <a href="/articles/flclash-guide/">FlClash</a>，iOS 推荐 <a href="/articles/shadowrocket-guide/">Shadowrocket</a>。</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-cyan mono">STEP 03</span>
+        <h2 style="margin:8px 0 6px; font-size:1.15rem;">复制订阅链接并导入</h2>
+        <p style="font-size:0.9rem; color:var(--ink-secondary);">在机场控制台点击“一键导入”或复制通用订阅 URL，粘贴到客户端配置文件并更新拉取节点。</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-cyan mono">STEP 04</span>
+        <h2 style="margin:8px 0 6px; font-size:1.15rem;">开启规则分流与系统代理</h2>
+        <p style="font-size:0.9rem; color:var(--ink-secondary);">选择 Rule（规则）模式并打开系统代理开关，即可实现国内网站直连、海外服务自动走代理。</p>
+      </article>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">延伸阅读</h2>
+      <ul>
+        <li><a href="/articles/what-is-airport-subscription/">机场订阅是什么？订阅链接原理与隐私安全说明</a></li>
+        <li><a href="/articles/what-is-universal-subscription/">通用订阅是什么意思？如何兼容多款客户端</a></li>
+        <li><a href="/articles/iphone-airport-import/">iPhone 机场订阅导入完整步骤</a></li>
+        <li><a href="/articles/android-airport-import/">Android 机场订阅导入与后台保活设置</a></li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

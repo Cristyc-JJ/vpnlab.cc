@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import LineArchitectureDiagram from '../../components/LineArchitectureDiagram.astro';
+import { getCollection } from 'astro:content';
+
+const knowledgePosts = (await getCollection('articles')).filter((a) => a.data.category === 'knowledge' || a.data.category === 'troubleshooting');
+---
+
+<BaseLayout
+  title="网络知识库：IPLC/IEPL专线、BGP、流量倍率与故障排查｜网梯实验室"
+  description="网梯实验室网络知识库：系统讲解IPLC与IEPL区别、BGP线路、机场流量倍率计算、通用订阅、节点延迟丢包、订阅更新失败与TUN模式。"
+  canonicalPath="/knowledge/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '网络知识' }]} />
+    <span class="section-kicker">NETWORK KNOWLEDGE BASE</span>
+    <h1>网络线路原理与故障排查知识库</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      涵盖跨境专线架构（IPLC/IEPL/BGP）、订阅计费规则（倍率与通用订阅）以及节点超时、晚高峰卡顿等常见故障排查方案。
+    </p>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <LineArchitectureDiagram />
+    </div>
+
+    <div class="grid-2">
+      {
+        knowledgePosts.map((k) => (
+          <article class="card">
+            <span class="badge badge-cyan">{k.data.categoryLabel}</span>
+            <h2 style="margin: 8px 0 6px; font-size: 1.15rem;">
+              <a href={`/articles/${k.id}/`}>{k.data.title}</a>
+            </h2>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--ink-secondary);">{k.data.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

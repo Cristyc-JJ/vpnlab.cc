@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { BRANDS } from '../../data/brands';
+import { getCollection } from 'astro:content';
+
+const pillars = (await getCollection('articles')).filter((a) => a.data.category === 'pillar');
+---
+
+<BaseLayout
+  title="独立机场评测与深度支柱指南｜网梯实验室"
+  description="网梯实验室独立评测中心：收录12家机场品牌深度评测与8篇核心选购支柱长文。"
+  canonicalPath="/reviews/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '独立评测' }]} />
+    <span class="section-kicker">INDEPENDENT REVIEWS & PILLARS</span>
+    <h1>机场独立评测与核心支柱指南</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      所有评测文章均基于公开资料与核验日期撰写，不虚构独立测速数据；同时提供 8 篇覆盖机场、梯子与 VPN 选购的深度长文。
+    </p>
+
+    <h2 class="section-title" style="margin-bottom: 16px;">12 家机场品牌独立评测</h2>
+    <div class="grid-3" style="margin-bottom: 36px;">
+      {
+        BRANDS.map((b) => (
+          <article class={`card ${b.isFeatured ? 'is-featured' : ''}`}>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <img src={b.logo} alt={`${b.name} Logo`} width="40" height="40" style="border-radius:8px;" />
+              <div>
+                <h3 style="margin:0; font-size:1.08rem;">
+                  <a href={`/reviews/${b.slug}/`}>{b.name} 深度评测</a>
+                </h3>
+                <small class="mono" style="color:var(--ink-muted);">#{String(b.order).padStart(2, '0')} · {b.lineCategory}</small>
+              </div>
+            </div>
+            <p style="margin:0 0 12px; font-size:0.88rem; color:var(--ink-secondary);">{b.tagline}</p>
+            <div style="display:flex; gap:8px;">
+              <a href={`/reviews/${b.slug}/`} class="btn btn-sm btn-primary">阅读评测</a>
+              <a href={`/brands/${b.slug}/`} class="btn btn-sm btn-secondary">参数档案</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <h2 class="section-title" style="margin-bottom: 16px;">核心支柱长文（8 篇）</h2>
+    <div class="grid-2">
+      {
+        pillars.map((p) => (
+          <article class="card">
+            <span class="badge badge-cyan">{p.data.categoryLabel}</span>
+            <h3 style="margin:8px 0 6px;"><a href={`/articles/${p.id}/`}>{p.data.title}</a></h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">{p.data.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

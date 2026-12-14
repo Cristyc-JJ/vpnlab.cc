@@ -1,0 +1,276 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DocTocAside from '../../components/DocTocAside.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('articles')).sort((a, b) =>
+    a.id.localeCompare(b.id)
+  );
+  return posts.map((post, idx) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prevPost: idx > 0 ? posts[idx - 1] : null,
+      nextPost: idx < posts.length - 1 ? posts[idx + 1] : null,
+      relatedPosts: posts
+        .filter((p) => p.id !== post.id && p.data.category === post.data.category)
+        .slice(0, 4),
+    },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'articles'>;
+  prevPost: CollectionEntry<'articles'> | null;
+  nextPost: CollectionEntry<'articles'> | null;
+  relatedPosts: CollectionEntry<'articles'>[];
+}
+
+const { post, prevPost, nextPost, relatedPosts } = Astro.props;
+const { Content, headings } = await render(post);
+
+const charCount = (post.body ?? '').replace(/\s+/g, '').length;
+const readMinutes = Math.max(3, Math.ceil(charCount / 450));
+
+const categoryHrefMap: Record<string, { label: string; href: string }> = {
+  pillar: { label: '机场推荐', href: '/airport/' },
+  review: { label: '独立评测', href: '/reviews/' },
+  scenario: { label: '场景与价格', href: '/price/' },
+  tutorial: { label: '客户端教程', href: '/tutorials/' },
+  knowledge: { label: '网络知识', href: '/knowledge/' },
+  troubleshooting: { label: '故障排查', href: '/connection-help/' },
+};
+
+const parentCrumb = categoryHrefMap[post.data.category];
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': post.data.isHowTo ? 'HowTo' : 'Article',
+    ...(post.data.isHowTo
+      ? { name: post.data.title, description: post.data.description }
+      : {
+          headline: post.data.title,
+          description: post.data.description,
+          datePublished: post.data.pubDate,
+          dateModified: post.data.updatedDate,
+          author: { '@type': 'Organization', name: '网梯实验室' },
+        }),
+  },
+];
+
+if (post.data.faqs?.length) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: post.data.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+const canonicalPath =
+  post.data.category === 'review' && post.data.brandSlug
+    ? `/reviews/${post.data.brandSlug}/`
+    : `/articles/${post.id}/`;
+const isDuplicateReviewMirror = post.data.category === 'review' && Boolean(post.data.brandSlug);
+---
+
+<BaseLayout
+  title={isDuplicateReviewMirror ? `${post.data.seoTitle}（归档全文）` : post.data.seoTitle}
+  description={post.data.description}
+  canonicalPath={canonicalPath}
+  noindex={isDuplicateReviewMirror}
+  ogType="article"
+  jsonLd={schemas}
+  isDocPage={true}
+>
+  <div class="vp-container">
+    <div class="vp-doc-layout">
+      <article class="vp-doc-main">
+        <Breadcrumbs
+          items={[
+            { label: '首页', href: '/' },
+            parentCrumb,
+            { label: post.data.title },
+          ]}
+        />
+
+        <header class="vp-doc-header">
+          <h1 class="vp-doc-title">{post.data.title}</h1>
+          <div class="vp-doc-meta">
+            <div class="vp-doc-meta-left">
+              <span>约 {charCount.toLocaleString()} 字 · 大约 {readMinutes} 分钟</span>
+              <span class="vp-meta-tags">
+                {post.data.keywords.slice(0, 4).map((kw) => <span class="vp-meta-tag">{kw}</span>)}
+              </span>
+            </div>
+            <div class="vp-doc-meta-right mono">
+              更新于 {post.data.updatedDate}
+            </div>
+          </div>
+        </header>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <footer class="vp-doc-footer">
+          {
+            relatedPosts.length > 0 && (
+              <section class="vp-related-section">
+                <h2>延伸阅读</h2>
+                <ul>
+                  {relatedPosts.map((rp) => (
+                    <li>
+                      <a href={`/articles/${rp.id}/`}>{rp.data.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          <div class="vp-footer-meta">
+            <span>最后更新于：<span class="mono">{post.data.updatedDate}</span></span>
+            <span>来源：网梯实验室技术编辑部</span>
+          </div>
+
+          <nav class="vp-prev-next" aria-label="上下篇导航">
+            {
+              prevPost ? (
+                <a href={`/articles/${prevPost.id}/`} class="vp-pn-card">
+                  <span class="vp-pn-label">上一篇</span>
+                  <span class="vp-pn-title">{prevPost.data.title}</span>
+                </a>
+              ) : (
+                <div />
+              )
+            }
+            {
+              nextPost ? (
+                <a href={`/articles/${nextPost.id}/`} class="vp-pn-card vp-pn-next">
+                  <span class="vp-pn-label">下一篇</span>
+                  <span class="vp-pn-title">{nextPost.data.title}</span>
+                </a>
+              ) : (
+                <div />
+              )
+            }
+          </nav>
+        </footer>
+      </article>
+
+      <DocTocAside
+        headings={headings}
+        extraTitle="核心主推：边缘节点（全线 IPLC）"
+        extraHref="/brands/edgenova/"
+        extraLabel="查看边缘节点档案 →"
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .vp-doc-header {
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--vp-c-divider);
+  }
+  .vp-doc-title {
+    margin: 0 0 12px;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    line-height: 1.28;
+    color: var(--vp-c-text-1);
+  }
+  .vp-doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    font-size: 0.82rem;
+    color: var(--vp-c-text-3);
+  }
+  .vp-doc-meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .vp-meta-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .vp-meta-tag {
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--vp-c-bg-soft);
+    border: 1px solid var(--vp-c-divider);
+    color: var(--vp-c-text-2);
+    font-size: 0.76rem;
+  }
+  .vp-doc-footer {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--vp-c-divider);
+  }
+  .vp-related-section h2 {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+  }
+  .vp-related-section ul {
+    margin: 0 0 20px;
+    padding-left: 1.3em;
+  }
+  .vp-related-section li {
+    margin-bottom: 6px;
+  }
+  .vp-footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--vp-c-text-3);
+    margin-bottom: 16px;
+  }
+  .vp-prev-next {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .vp-prev-next {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .vp-pn-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    text-decoration: none !important;
+  }
+  .vp-pn-card:hover {
+    border-color: var(--vp-c-brand-1);
+  }
+  .vp-pn-next {
+    text-align: right;
+  }
+  .vp-pn-label {
+    font-size: 0.76rem;
+    color: var(--vp-c-text-3);
+  }
+  .vp-pn-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--vp-c-brand-1);
+  }
+</style>

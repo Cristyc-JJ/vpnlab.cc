@@ -1,0 +1,38 @@
+site,url,page_type,title,h1,primary_intent,notes
+ermao.net,https://www.ermao.net/,home,2026年机场VPN与科学上网教程 | 二毛,(none - uses h3),品牌词/泛词导航,VuePress 2.0 Plume主题；含3篇置顶+时间流+热榜
+ermao.net,https://www.ermao.net/posts/vpn/,pillar,2026机场推荐与VPN评测：套餐价格、节点订阅与风险对比 | 二毛,2026机场推荐与VPN评测：套餐价格、节点订阅与风险对比,商业对比/交易前调研,7244字/53张表/71家机场/58个内链/含FAQPage Schema
+ermao.net,https://www.ermao.net/airport/,directory,2026年热门翻墙机场推荐 | 二毛,2026年热门翻墙机场推荐,快速筛选与品牌比价,30+热门机场卡片/53个内链
+ermao.net,https://www.ermao.net/article/fanqiang-tools/,hub,2026 翻墙工具推荐：Clash、小火箭、v2rayNG 下载与配置 | 二毛,2026 翻墙工具推荐：Clash、小火箭、v2rayNG 下载与配置,多平台客户端下载导航,Win/Mac/Linux/Android/iOS 分流Hub
+ermao.net,https://www.ermao.net/blog/flybit/,review,2026 flybit机场评测：15元128G高性价比IEPL专线机场推荐｜解锁ChatGPT | 二毛,2026 flybit机场评测...,单品牌评测与价格查询,含套餐表/FAQPage/19个内链
+ermao.net,https://www.ermao.net/blog/wangwang-airport/,review,2026 浪网机场推荐：30元150GB起，VLESS 与自研客户端更适合新手 | 二毛,2026 浪网机场推荐...,单品牌评测与购买教程,含3张套餐表/FAQPage/17个内链
+ermao.net,https://www.ermao.net/article/jichang-subscription-guide/,guide,2026翻墙机场订阅指南：Clash节点购买、导入与机场推荐 | 二毛,2026翻墙机场订阅指南...,新手入门与订阅导入,约5551字/4张决策表/9个FAQ/25个内链
+ermao.net,https://www.ermao.net/article/choose-good-airport/,guide,2026年怎么选VPN机场？科学上网翻墙机场避坑与防跑路指南 | 二毛,2026年怎么选VPN机场？...,选购方法论与避坑,约3418字/三天评估法/26个内链
+ermao.net,https://www.ermao.net/scamvpn/jichang-paolu-huizong/,warning,⚠️2025-2026翻墙机场跑路汇总（持续更新） | 二毛,⚠️2025-2026翻墙机场跑路汇总（持续更新）,风险查验/跑路黑名单,链接10+独立跑路证据页/25个内链
+ermao.net,https://www.ermao.net/review-methodology/,trust,机场评测方法与证据标准 | 二毛,机场评测方法与证据标准,E-E-A-T 公信力说明,A/B/C/D 四级证据标准
+ermao.net,https://www.ermao.net/connection-help/,tool,Clash / Shadowrocket 连接排错：订阅、超时与规则问题 | 二毛,Clash / Shadowrocket 连接排错：订阅、超时与规则问题,交互式故障排查,支持按客户端与故障现象筛选
+ermao.net,https://www.ermao.net/article/23w1svxa/,promo,💸各大机场优惠券汇总 | 二毛,💸各大机场优惠券汇总,优惠码与折扣查询,按品牌拆分优惠码与风险提醒
+ermao.net,https://www.ermao.net/article/oh8wwokl/,traffic-hook,免费机场订阅链接：Clash/V2Ray节点，每12小时更新（2026） | 二毛,免费机场订阅链接...,免费泛词引流转付费,36万+浏览
+ermao.net,https://www.ermao.net/article/0gematwc/,tutorial,Clash Verge Rev 下载与安装：Windows、macOS、Linux 选包和订阅导入 | 二毛,Clash Verge Rev 下载与安装...,桌面端客户端教程,147万+浏览
+ermao.net,https://www.ermao.net/article/eh8f4n86/,tutorial,Clash for Android 下载与安装：Clash Meta 安卓订阅教程（2026） | 二毛,Clash for Android 下载与安装...,安卓客户端教程,148万+浏览
+ermao.net,https://www.ermao.net/blog/clashmi/,tutorial,iOS Clash Mi 使用教程（2026最新版）：下载安装、订阅导入与常见问题 | 二毛,iOS Clash Mi 使用教程...,iOS免费客户端教程,194万+浏览
+ermao.net,https://www.ermao.net/article/z747kgjd/,tutorial,Shadowrocket（小火箭）下载安装与节点订阅教程（2026） | 二毛,Shadowrocket（小火箭）下载安装与节点订阅教程（2026）,iOS小火箭教程,431万+浏览
+ermao.net,https://www.ermao.net/blog/clash-rules-config/,tutorial,Clash 规则配置进阶教程：订阅前置规则、规则集与扩展脚本 | 二毛,Clash 规则配置进阶教程...,进阶规则分流配置,94.5万+浏览
+ermao.net,https://www.ermao.net/blog/shadowrocket-rules-config/,tutorial,小火箭规则怎么配？2026 Shadowrocket 分流规则设置与去广告教程 | 二毛,小火箭规则怎么配？...,小火箭规则与去广告,6.1k+浏览
+ermao.net,https://www.ermao.net/blog/how-to-vpn-on-computer/,guide,电脑如何翻墙？2026年Windows与Mac科学上网新手指南 | 二毛,电脑如何翻墙？...,电脑翻墙入门泛词,24.6万+浏览
+ermao.net,https://www.ermao.net/blog/how-to-vpn-on-mobile/,guide,手机如何翻墙？2026年最新Android与iOS科学上网保姆级教程 | 二毛,手机如何翻墙？...,手机翻墙入门泛词,89.8万+浏览
+ermao.net,https://www.ermao.net/blog/softrouter/,tutorial,OpenWrt 软路由教程：主路由、旁路由怎么接和怎么设 | 二毛,OpenWrt 软路由教程...,软路由家庭全屋代理,进阶硬件场景
+ermao.net,https://www.ermao.net/article/fanqiang2/,guide,什么是翻墙？2026年最新Clash代理工具完整指南 | 二毛,什么是翻墙？...,底层科普认知流量,约4100字
+ermao.net,https://www.ermao.net/about/,trust,关于二毛与本站 | 二毛,关于二毛与本站,站点与作者介绍,内链编辑政策/评测方法/推广披露
+ermao.net,https://www.ermao.net/blog/categories/,taxonomy,分类 | 二毛,(none - uses h2),分类聚合索引,9个一级分类/178篇文章
+ermao.net,https://www.ermao.net/blog/tags/,taxonomy,标签 | 二毛,(none - uses h2),标签聚合索引,高频标签覆盖VPN/机场推荐
+ermao.net,https://www.ermao.net/blog/archives/,taxonomy,归档 | 二毛,(none),时间归档索引,按年倒序181篇
+fanqiangjichang.cc,https://fanqiangjichang.cc/,home,2026年12月机场推荐与排行榜：12家机场品牌评测、套餐价格对比与选购指南 | 墙外机场,2026年12月机场推荐与排行榜...,12家机场核心推荐页,含边缘节点#1主推/12家快比/静态套餐表/FAQ/右侧目录
+fanqiangjichang.cc,https://fanqiangjichang.cc/brands/,directory,品牌评测目录,品牌评测,12家品牌汇总,含12家独立品牌详情页 /brands/<slug>/
+fanqiangjichang.cc,https://fanqiangjichang.cc/plans/,pricing,套餐价格对比,套餐价格,全品牌套餐价格对比,含月付/年付/不限时对照
+fanqiangjichang.cc,https://fanqiangjichang.cc/ranking/,ranking,机场排行榜,机场排行榜,多维度排行筛选,含子榜
+fanqiangjichang.cc,https://fanqiangjichang.cc/knowledge/,knowledge,知识库,知识库,线路与协议科普,含/guides/*与/knowledge/*
+jichangssr.vip,https://jichangssr.vip/,home,机场推荐与机场排行榜 - 稳定机场、靠谱机场及深度评测 | 机场SSR,机场推荐与机场排行榜...,12家品牌档案与推荐门户,Hero搜索+边缘节点#01主推+12家筛选+33条套餐表+线路图
+jichangssr.vip,https://jichangssr.vip/airports/,directory,品牌评测,品牌评测,12家品牌档案,含独立品牌详情页
+jichangssr.vip,https://jichangssr.vip/plans/,pricing,套餐价格,套餐价格,33条套餐记录比价,标注核验日期2026-12-05
+jichangssr.vip,https://jichangssr.vip/compare/,tool,品牌对比,品牌对比,横向对比工具,支持多品牌对照
+jichangssr.vip,https://jichangssr.vip/diagnostics/,tool,连接排错,连接排错,故障诊断专题,连接与订阅排错

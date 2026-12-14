@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="内容纠错机制｜网梯实验室"
+  description="网梯实验室（vpnlab.cc）价格核验与内容纠错规范说明。"
+  canonicalPath="/corrections/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '内容纠错' }]} />
+    <span class="section-kicker">CORRECTIONS POLICY</span>
+    <h1>内容纠错与价格复核机制</h1>
+    <div class="card prose" style="max-width:none; margin-top:16px;">
+      <p>机场品牌的套餐价格、优惠码有效期与节点规模具有较强时效性。网梯实验室建立如下复核与纠错准则：</p>
+      <ul>
+        <li><strong>集中数据库同步：</strong>全站 12 家品牌价格、协议与入口链接均由单一中心数据库驱动，确保各页面数据完全一致。</li>
+        <li><strong>差异如实标注：</strong>当不同公开来源对同一档位存在价格差异时，直接在品牌档案中注明核验差异，不做主观臆断。</li>
+        <li><strong>定期更新归档：</strong>每次全站价格或条款核验均会在<a href="/updates/">更新记录</a>页面留存日志。</li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

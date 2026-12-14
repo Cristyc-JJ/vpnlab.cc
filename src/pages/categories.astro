@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BlogSidebar from '../components/BlogSidebar.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('articles');
+const groups = [
+  { key: 'pillar', title: '核心支柱指南' },
+  { key: 'review', title: '机场品牌独立评测' },
+  { key: 'scenario', title: '机场场景与价格对比' },
+  { key: 'tutorial', title: '客户端配置教程' },
+  { key: 'knowledge', title: '网络技术知识' },
+  { key: 'troubleshooting', title: '故障排查与风险指南' },
+] as const;
+---
+
+<BaseLayout
+  title="全站文章分类目录｜网梯实验室"
+  description="按支柱指南、品牌独立评测、客户端教程、网络知识与故障排查四大分类浏览网梯实验室全部 40 篇原创内容。"
+  canonicalPath="/categories/"
+>
+  <div class="vp-container">
+    <div class="vp-posts-layout">
+      <div class="vp-posts-main">
+        <div class="card">
+          <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '文章分类' }]} />
+          <h1 style="margin:0 0 14px; font-size:1.5rem; padding-bottom:10px; border-bottom:1px solid var(--vp-c-divider);">
+            分类（{articles.length} 篇）
+          </h1>
+
+          <div class="vp-cat-tree">
+            {
+              groups.map((g) => {
+                const list = articles.filter((a) => a.data.category === g.key);
+                return (
+                  <details open class="vp-cat-group">
+                    <summary>
+                      <span class="vp-folder-name">{g.title}</span>
+                      <span class="mono vp-folder-count">{list.length} 篇</span>
+                    </summary>
+                    <ul class="vp-cat-list">
+                      {list.map((item) => (
+                        <li>
+                          <a href={g.key === 'review' && item.data.brandSlug ? `/reviews/${item.data.brandSlug}/` : `/articles/${item.id}/`}>
+                            {item.data.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                );
+              })
+            }
+          </div>
+        </div>
+      </div>
+
+      <BlogSidebar />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .vp-cat-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .vp-cat-group summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 6px 0;
+    font-weight: 700;
+    color: var(--vp-c-text-1);
+  }
+  .vp-folder-count {
+    font-size: 0.8rem;
+    color: var(--vp-c-text-3);
+    font-weight: 500;
+  }
+  .vp-cat-list {
+    margin: 4px 0 6px 10px;
+    padding-left: 16px;
+    border-left: 1px solid var(--vp-c-divider);
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+  .vp-cat-list a {
+    color: var(--vp-c-text-2);
+  }
+  .vp-cat-list a:hover {
+    color: var(--vp-c-brand-1);
+  }
+</style>

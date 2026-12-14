@@ -1,0 +1,99 @@
+<div class="client-guide-widget card" id="client-selector-widget">
+  <h3>客户端选择指南</h3>
+  <p class="guide-sub">选择你的设备系统与主要协议偏好，快速匹配 2026–2027 年主流开源或成熟客户端。</p>
+
+  <div class="guide-controls">
+    <label>
+      <span>使用设备平台</span>
+      <select id="cs-os">
+        <option value="windows">Windows 桌面端</option>
+        <option value="macos">macOS 苹果电脑</option>
+        <option value="android">Android 安卓手机/平板</option>
+        <option value="ios">iOS (iPhone / iPad)</option>
+      </select>
+    </label>
+    <label>
+      <span>使用偏好</span>
+      <select id="cs-pref">
+        <option value="balanced">新手友好 / 稳定图形界面</option>
+        <option value="modern">需要 VLESS / Hysteria2 / sing-box 内核</option>
+        <option value="free">优先免费客户端</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="guide-output" id="cs-output"></div>
+</div>
+
+<script>
+  const osSel = document.getElementById('cs-os') as HTMLSelectElement | null;
+  const prefSel = document.getElementById('cs-pref') as HTMLSelectElement | null;
+  const out = document.getElementById('cs-output');
+
+  const recommendations: Record<string, { name: string; kernel: string; href: string; note: string }> = {
+    'windows-balanced': { name: 'Clash Verge Rev', kernel: 'Mihomo', href: '/articles/clash-verge-rev-guide/', note: 'Windows 首选图形客户端，支持 TUN 模式与自动订阅更新。' },
+    'windows-modern': { name: 'v2rayN / Clash Verge Rev', kernel: 'sing-box / Mihomo', href: '/articles/v2rayn-guide/', note: '支持完整 VLESS、Trojan、Hysteria2 与自定义分流。' },
+    'windows-free': { name: 'FlClash / Clash Verge Rev', kernel: 'Mihomo', href: '/articles/flclash-guide/', note: '完全开源免费，跨平台界面统一。' },
+    'macos-balanced': { name: 'Clash Verge Rev', kernel: 'Mihomo', href: '/articles/clash-verge-rev-guide/', note: '原生适配 Apple Silicon 与 Intel Mac，规则管理清晰。' },
+    'macos-modern': { name: 'Stash / sing-box', kernel: 'Clash / sing-box', href: '/articles/stash-guide/', note: 'macOS 原生生态或命令行/GUI 现代内核体验。' },
+    'macos-free': { name: 'Clash Verge Rev / FlClash', kernel: 'Mihomo', href: '/articles/flclash-guide/', note: '开源免费且支持一键订阅导入。' },
+    'android-balanced': { name: 'FlClash / Clash Meta for Android', kernel: 'Mihomo', href: '/articles/android-airport-import/', note: '安卓端稳定分流，支持局域网共享与按应用代理。' },
+    'android-modern': { name: 'v2rayNG / sing-box', kernel: 'Xray / sing-box', href: '/articles/v2rayng-guide/', note: '协议兼容最全，适合 VLESS 与 Hysteria2 节点。' },
+    'android-free': { name: 'v2rayNG / FlClash', kernel: 'Xray / Mihomo', href: '/articles/v2rayng-guide/', note: 'GitHub 开源免费下载，无广告。' },
+    'ios-balanced': { name: 'Shadowrocket（小火箭）', kernel: '自研多协议内核', href: '/articles/shadowrocket-guide/', note: 'iOS 最成熟稳定的老牌客户端，需外区 App Store 购买（$2.99）。' },
+    'ios-modern': { name: 'Stash / Shadowrocket', kernel: 'Clash / 多协议', href: '/articles/stash-guide/', note: '完整兼容 Clash 规则集与现代协议。' },
+    'ios-free': { name: 'Clash Mi（开源免费）', kernel: 'Mihomo', href: '/articles/iphone-airport-import/', note: '外区 App Store 免费下载，支持 Mihomo 内核与通用订阅。' },
+  };
+
+  function updateClientGuide() {
+    if (!osSel || !prefSel || !out) return;
+    const key = `${osSel.value}-${prefSel.value}`;
+    const rec = recommendations[key] ?? recommendations['windows-balanced'];
+    out.innerHTML = `
+      <div class="cs-rec-title">推荐客户端：<strong>${rec.name}</strong> <span class="badge badge-cyan">${rec.kernel}</span></div>
+      <p class="cs-rec-note">${rec.note}</p>
+      <a href="${rec.href}" class="btn btn-sm btn-primary">查看完整安装与导入教程 →</a>
+    `;
+  }
+
+  osSel?.addEventListener('change', updateClientGuide);
+  prefSel?.addEventListener('change', updateClientGuide);
+  updateClientGuide();
+</script>
+
+<style>
+  .client-guide-widget h3 { margin: 0 0 6px; }
+  .guide-sub { margin: 0 0 16px; font-size: 0.9rem; color: var(--ink-muted); }
+  .guide-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 640px) {
+    .guide-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .guide-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .guide-controls select {
+    min-height: 42px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    font-family: inherit;
+  }
+  .guide-output {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+  }
+  .cs-rec-title { font-size: 1.02rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cs-rec-note { margin: 0 0 12px; font-size: 0.9rem; color: var(--ink-secondary); }
+</style>

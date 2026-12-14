@@ -1,0 +1,73 @@
+﻿url,primary_keyword,secondary_keywords,category
+/articles/2026-2027-airport-guide/,2026机场推荐,"2027机场推荐, 机场推荐指南, IPLC专线机场, 边缘节点, 科学上网机场",pillar
+/articles/2026-2027-airport-ranking-compare/,2026机场排行榜,"2027机场排行榜, 机场品牌对比, 边缘节点对比, IPLC机场排行, IEPL机场对比",pillar
+/articles/2026-2027-tizi-guide/,2026梯子推荐,"2027梯子推荐, 好用的梯子, 科学上网梯子, 边缘节点梯子, 梯子怎么选",pillar
+/articles/2026-2027-vpn-guide/,2026 VPN推荐,"2027 VPN推荐, VPN选购指南, VPN和机场哪个好, 边缘节点, IPLC专线替代VPN",pillar
+/articles/airport-billing-cycles-compare/,机场月付还是年付,"不限时流量包机场, 机场计费周期对比, 边缘节点流量包, 机场季付推荐, 轻量年付机场",pillar
+/articles/airport-node-timeout-fix/,机场节点超时,"节点Timeout怎么解决, 系统时间校准, DNS污染, 代理无法连接",troubleshooting
+/articles/airport-per-gb-cost-guide/,机场每GB成本,"机场单价比较, 机场套餐价格核算, 边缘节点单价, 1x倍率单价, 流量包单价",scenario
+/articles/airport-pre-purchase-safety-check/,机场购买前检查,"机场安全清单, 机场怎么选不踩坑, 机场隐私安全, 避坑指南",troubleshooting
+/articles/airport-risk-avoidance-pillar/,机场跑路风险,"机场选购避坑, 永久机场骗局, 机场防跑路, 机场安全使用, 边缘节点",pillar
+/articles/airport-scam-risk-check/,机场跑路判断,"机场跑路前兆, 机场异常信号, 高危机场识别, 机场防跑路",troubleshooting
+/articles/airport-traffic-multiplier/,机场流量倍率,"流量倍率怎么算, 1x 2x 0.5x倍率, 机场流量超额, 代理分流省流",knowledge
+/articles/airport-vs-vpn-scenarios/,机场与VPN的区别,"VPN和机场哪个稳定, 机场使用场景, VPN使用场景, 边缘节点, 规则分流与全局代理",pillar
+/articles/android-airport-import/,Android 机场订阅,"安卓一键导入失败, 安卓代理后台保活, v2rayNG 订阅",tutorial
+/articles/android-connect-fail-fix/,Android节点无法连接,"安卓后台断流, v2rayNG连不上, Clash Meta安卓断网, 电池优化杀后台",troubleshooting
+/articles/beginner-airport-guide/,新手机场推荐,"小白机场推荐, 第一次买机场, 机场入门教程, 边缘节点新手, 机场订阅怎么用",scenario
+/articles/budget-airport-scenarios/,低价预算机场,"便宜专线机场, 学生党机场推荐, ¥15以下机场, 百元内机场, 边缘节点优惠码",scenario
+/articles/cheap-airport-price-analysis/,便宜机场推荐,"低价机场价格分析, 高性价比机场, 边缘节点优惠码, 机场套餐价格对比, 1x倍率机场",pillar
+/articles/clash-rules-routing/,Clash 规则分流,"Clash Rule Global Direct, Clash Rule-Provider, Mihomo 国内外分流",tutorial
+/articles/clash-subscription-update-fail/,Clash订阅更新失败,"订阅更新报错, Clash代理环路, UA拦截, Mihomo订阅失败",troubleshooting
+/articles/clash-subscription-update/,Clash 订阅自动更新,"Clash 定时拉取, Clash 通过代理更新, Clash 覆写防覆盖",tutorial
+/articles/clash-verge-connected-no-internet/,Clash Verge无法上网,"Clash连接成功没网, 系统代理冲突, Clash Verge Rev排查, 端口被占用",troubleshooting
+/articles/clash-verge-rev-guide/,Clash Verge Rev 教程,"Clash Verge Rev 下载, Clash Verge Rev TUN 模式, Mihomo 桌面客户端",tutorial
+/articles/clash-verge-rev-macos-guide/,Clash Verge Rev macOS,"Mac Clash 教程, Apple Silicon Clash, macOS TUN 增强模式",tutorial
+/articles/direct-relay-vs-dedicated-line/,直连和中转的区别,"中转和专线的区别, IPLC专线原理, BGP中转, 跨境网络拓扑",knowledge
+/articles/dns-error-fix/,代理DNS异常,"DNS污染排查, Fake-IP故障, DNS泄露修复, DoH配置",troubleshooting
+/articles/evening-peak-congestion-fix/,晚高峰网络卡顿,"国际出口拥堵, 晚高峰丢包, IPLC专线防卡顿, 代理晚高峰慢",troubleshooting
+/articles/flclash-guide/,FlClash 教程,"FlClash 下载, Mihomo 跨平台客户端, Flutter 代理软件",tutorial
+/articles/hiddify-guide/,Hiddify 教程,"Hiddify 客户端, sing-box 客户端, 跨平台代理工具",tutorial
+/articles/high-traffic-airport-guide/,大流量机场推荐,"1TB流量机场, 500GB机场, 4K流媒体机场, 大流量专线, 极连云大流量",scenario
+/articles/high-value-airport-guide/,高性价比机场推荐,"性价比高的机场, 边缘节点性价比, IPLC专线性价比, 不限设备机场, 1x倍率机场",scenario
+/articles/hysteria2-protocol/,Hysteria2协议原理,"QUIC拥塞控制, Brutal算法, UDP代理协议, 高丢包网络优化",knowledge
+/articles/iepl-airport-guide/,IEPL专线机场,"IEPL机场推荐, 速界机场, 可信云机场, IPLC和IEPL区别, 专线机场对比",scenario
+/articles/iphone-airport-import/,iPhone 机场订阅,"iOS 订阅导入, 外区 Apple ID 注意, Shadowrocket 导入",tutorial
+/articles/iphone-import-fail-fix/,iPhone机场订阅导入失败,"小火箭订阅导入失败, Shadowrocket添加订阅报错, iOS无法添加VPN配置, Stash订阅失败",troubleshooting
+/articles/iplc-airport-guide/,IPLC专线机场,"IPLC机场推荐, 全线IPLC机场, 边缘节点IPLC, 极连云, 光年梯",scenario
+/articles/iplc-iepl-bgp-relay-guide/,IPLC专线,"IEPL专线, BGP中转线路, IPLC和IEPL的区别, 假专线辨别, 边缘节点IPLC",pillar
+/articles/iplc-vs-iepl/,IPLC和IEPL的区别,"IPLC专线, IEPL专线, 国际专线机场, 跨境专线原理",knowledge
+/articles/macos-airport-import/,macOS 机场订阅,"Mac 订阅导入, macOS VPN 权限设置, Mac 无法验证开发者",tutorial
+/articles/mihomo-core-guide/,Mihomo 内核,"Clash Meta 配置, Fake-IP Redir-Host, rule-providers 规则集",tutorial
+/articles/monthly-airport-guide/,月付机场推荐,"按月付费机场, 低试错机场, 边缘节点月付, IPLC月付机场, 机场优惠码",scenario
+/articles/multi-device-airport-guide/,多设备机场推荐,"不限设备机场, 家庭共享机场, 软路由机场, 主机代理机场, 边缘节点不限设备",scenario
+/articles/node-latency-packet-loss/,节点延迟和丢包,"TCPing和URLTest区别, 真连接延迟, 节点丢包率, 代理测速原理",knowledge
+/articles/review-dalaoyun/,大佬云,"大佬云机场评测, 家庭多端共享机场, 多线IEPL, dly88优惠码",review
+/articles/review-edgenova/,边缘节点,"EdgeNova机场评测, IPLC专线机场, xk808优惠码, 边缘节点套餐价格",review
+/articles/review-huanqiuti/,环球梯,"环球梯机场评测, BGP中转IEPL, 备用机场推荐, HQ66优惠码",review
+/articles/review-jilianyun/,极连云,"极连云机场评测, 大流量机场, JLY888优惠码, IPLC BGP混合专线",review
+/articles/review-kosing/,可信云,"Kosing机场评测, VLESS机场, 隐私优先IEPL专线, kxy80优惠码",review
+/articles/review-kuaili/,快狸,"快狸机场评测, 便宜机场推荐, BGP三网优化机场, kl888优惠码",review
+/articles/review-lightyear/,光年梯,"光年梯机场评测, Hysteria2机场, VLESS专线机场, GNT80优惠码",review
+/articles/review-liulianyun/,榴莲云,"榴莲云机场评测, IPLC IEPL混合专线, ll88优惠码, HTTP入口密码隔离",review
+/articles/review-shandianshu/,闪电鼠,"闪电鼠机场评测, IEPL双入口冗余, sd88优惠码, 高冗余专线机场",review
+/articles/review-shenxing/,神行加速,"神行加速机场评测, 移动端智能选路机场, IEPL专线, sx0077优惠码",review
+/articles/review-speedworld/,速界,"速界机场评测, IEPL企业专线, 季付机场推荐, sujie888优惠码",review
+/articles/review-yunjiexian/,云界线,"云界线机场评测, IEPL基础专线, yjx888优惠码, 通用客户端机场",review
+/articles/shadowrocket-guide/,Shadowrocket 教程,"小火箭使用教程, Shadowrocket 订阅, iOS 代理客户端",tutorial
+/articles/shadowsocks-protocol/,Shadowsocks协议原理,"AEAD加密, Shadowsocks 2022, SS协议机场, 代理协议对比",knowledge
+/articles/sing-box-guide/,sing-box 教程,"sing-box 配置, VLESS Reality, Hysteria2 客户端",tutorial
+/articles/stable-airport-selection/,稳定机场推荐,"稳定机场怎么选, IPLC专线稳定吗, 边缘节点稳定性, IEPL专线机场, 科学上网稳定方案",pillar
+/articles/stable-work-airport-guide/,办公稳定机场推荐,"办公机场推荐, 学术科研机场, AI检索机场, 边缘节点稳定性, 双线容灾",scenario
+/articles/stash-guide/,Stash 教程,"Stash 订阅导入, iOS Clash 客户端, Stash 覆写",tutorial
+/articles/trojan-protocol/,Trojan协议原理,"TLS伪装, Trojan回落机制, 机场主力协议, HTTPS代理",knowledge
+/articles/tun-mode-connect-fail/,TUN模式无法连接,"虚拟网卡修复, Service Mode安装失败, Wintun驱动, Clash TUN断网",troubleshooting
+/articles/tun-vs-system-proxy/,TUN模式与系统代理区别,"Clash TUN模式, 虚拟网卡代理, 终端走代理, UWP应用代理",knowledge
+/articles/unlimited-time-airport-guide/,不限时机场推荐,"不限时流量包机场, 不清零流量包, 一次性流量包机场, 边缘节点不限时, 极连云流量包",scenario
+/articles/v2rayn-guide/,v2rayN 教程,"v2rayN 下载, v2rayN 内核切换, Windows 代理软件",tutorial
+/articles/v2rayng-guide/,v2rayNG 教程,"v2rayNG 下载, 安卓科学上网, v2rayNG 分应用代理",tutorial
+/articles/vless-protocol/,VLESS协议原理,"XTLS-Vision, VLESS客户端要求, Mihomo内核, TLS-in-TLS",knowledge
+/articles/what-is-airport-subscription/,机场订阅是什么,"订阅链接原理, Base64订阅, Clash YAML, 订阅链接安全",knowledge
+/articles/what-is-bgp-line/,BGP线路是什么,"多线BGP, 三网优化, BGP中转, 边界网关协议",knowledge
+/articles/what-is-universal-subscription/,通用订阅是什么意思,"UA识别, Subconverter, 订阅转换, Clash订阅兼容",knowledge
+/articles/windows-airport-import/,Windows 机场订阅导入,"Clash 一键导入失败, v2rayN 订阅导入, 本地 YAML 导入",tutorial
+/articles/yearly-airport-guide/,年付机场推荐,"轻量年付机场, 百元内年付机场, 机场年付优惠, 边缘节点年付, 专线年付对比",scenario

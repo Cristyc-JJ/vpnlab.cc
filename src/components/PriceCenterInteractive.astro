@@ -1,0 +1,268 @@
+---
+import { BRANDS, VERIFIED_DATE } from '../data/brands';
+
+interface FlatPlanRow {
+  order: number;
+  slug: string;
+  brandName: string;
+  isFeatured: boolean;
+  registerUrl: string;
+  planName: string;
+  trafficGb: number | null;
+  trafficLabel: string;
+  monthlyPrice?: number;
+  quarterlyPrice?: number;
+  halfYearlyPrice?: number;
+  yearlyPrice?: number;
+  oneTimePrice?: number;
+  couponCode?: string;
+  note?: string;
+}
+
+const rows: FlatPlanRow[] = BRANDS.flatMap((b) =>
+  b.plans.map((p) => ({
+    order: b.order,
+    slug: b.slug,
+    brandName: b.name,
+    isFeatured: b.isFeatured,
+    registerUrl: b.registerUrl,
+    planName: p.name,
+    trafficGb: p.trafficGb,
+    trafficLabel: p.trafficLabel,
+    monthlyPrice: p.monthlyPrice,
+    quarterlyPrice: p.quarterlyPrice,
+    halfYearlyPrice: p.halfYearlyPrice,
+    yearlyPrice: p.yearlyPrice,
+    oneTimePrice: p.oneTimePrice,
+    couponCode: b.couponCode,
+    note: p.note,
+  }))
+);
+
+function formatPerGb(price?: number, gb?: number | null): string {
+  if (!price || !gb || gb <= 0) return '-';
+  return `¥${(price / gb).toFixed(3)}/GB`;
+}
+---
+
+<div class="price-center" id="price-center-widget">
+  <div class="price-controls card">
+    <div class="cycle-tabs" role="tablist" aria-label="付款周期筛选">
+      <button type="button" class="cycle-tab is-active" data-cycle="all" role="tab" aria-selected="true">全部公开套餐</button>
+      <button type="button" class="cycle-tab" data-cycle="monthly" role="tab" aria-selected="false">月付机场</button>
+      <button type="button" class="cycle-tab" data-cycle="quarterly" role="tab" aria-selected="false">季付机场</button>
+      <button type="button" class="cycle-tab" data-cycle="halfYearly" role="tab" aria-selected="false">半年付机场</button>
+      <button type="button" class="cycle-tab" data-cycle="yearly" role="tab" aria-selected="false">年付机场</button>
+      <button type="button" class="cycle-tab" data-cycle="oneTime" role="tab" aria-selected="false">一次性流量包</button>
+    </div>
+
+    <div class="price-subcontrols">
+      <label class="inline-field">
+        <span>每 GB 单价基准：</span>
+        <select id="per-gb-cycle">
+          <option value="monthly">按月付价格计算</option>
+          <option value="yearly">按年付月均（年付÷12）计算</option>
+        </select>
+      </label>
+      <span class="mono verified-tag">数据核验日期：{VERIFIED_DATE}</span>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table id="price-center-table">
+      <thead>
+        <tr>
+          <th>品牌</th>
+          <th>套餐名称</th>
+          <th>流量配额</th>
+          <th>月付</th>
+          <th>季付</th>
+          <th>半年付</th>
+          <th>年付</th>
+          <th>一次性</th>
+          <th>每GB参考价</th>
+          <th>优惠码 / 入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr
+              data-monthly={r.monthlyPrice ?? ''}
+              data-quarterly={r.quarterlyPrice ?? ''}
+              data-halfyearly={r.halfYearlyPrice ?? ''}
+              data-yearly={r.yearlyPrice ?? ''}
+              data-onetime={r.oneTimePrice ?? ''}
+              data-gb={r.trafficGb ?? ''}
+            >
+              <td>
+                <a href={`/brands/${r.slug}/`} class="brand-cell-link">
+                  <span class="mono">#{String(r.order).padStart(2, '0')}</span> {r.brandName}
+                </a>
+                {r.isFeatured && <span class="badge badge-featured">主推</span>}
+              </td>
+              <td>
+                <strong>{r.planName}</strong>
+                {r.note && <div class="cell-note">{r.note}</div>}
+              </td>
+              <td class="mono">{r.trafficLabel}</td>
+              <td class="mono">{r.monthlyPrice ? `¥${r.monthlyPrice}` : '-'}</td>
+              <td class="mono">{r.quarterlyPrice ? `¥${r.quarterlyPrice}` : '-'}</td>
+              <td class="mono">{r.halfYearlyPrice ? `¥${r.halfYearlyPrice}` : '-'}</td>
+              <td class="mono">{r.yearlyPrice ? `¥${r.yearlyPrice}` : '-'}</td>
+              <td class="mono">{r.oneTimePrice ? `¥${r.oneTimePrice}` : '-'}</td>
+              <td class="mono per-gb-cell">{formatPerGb(r.monthlyPrice, r.trafficGb)}</td>
+              <td>
+                <div class="action-cell">
+                  {r.couponCode && <code class="coupon-pill">{r.couponCode}</code>}
+                  <a href={r.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-sm btn-secondary">
+                    官网 ↗
+                  </a>
+                </div>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.cycle-tab'));
+  const tableRows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#price-center-table tbody tr'));
+  const perGbSelect = document.getElementById('per-gb-cycle') as HTMLSelectElement | null;
+
+  function filterCycle(cycle: string) {
+    for (const tab of tabs) {
+      const active = tab.dataset.cycle === cycle;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    }
+    for (const tr of tableRows) {
+      if (cycle === 'all') {
+        tr.style.display = '';
+        continue;
+      }
+      const key = cycle.toLowerCase();
+      const val = tr.dataset[key] ?? '';
+      tr.style.display = val !== '' ? '' : 'none';
+    }
+  }
+
+  function updatePerGb() {
+    const mode = perGbSelect?.value ?? 'monthly';
+    for (const tr of tableRows) {
+      const cell = tr.querySelector('.per-gb-cell');
+      if (!cell) continue;
+      const gb = Number(tr.dataset.gb ?? '0');
+      if (!gb) {
+        cell.textContent = '-';
+        continue;
+      }
+      if (mode === 'yearly') {
+        const y = Number(tr.dataset.yearly ?? '0');
+        cell.textContent = y > 0 ? `¥${(y / 12 / gb).toFixed(3)}/GB` : '-';
+      } else {
+        const m = Number(tr.dataset.monthly ?? '0');
+        cell.textContent = m > 0 ? `¥${(m / gb).toFixed(3)}/GB` : '-';
+      }
+    }
+  }
+
+  tabs.forEach((t) => t.addEventListener('click', () => filterCycle(t.dataset.cycle ?? 'all')));
+  perGbSelect?.addEventListener('change', updatePerGb);
+</script>
+
+<style>
+  .price-controls {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cycle-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cycle-tab {
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--ink-secondary);
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+
+  .cycle-tab.is-active {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #FFFFFF;
+  }
+
+  .price-subcontrols {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+  }
+
+  .inline-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .inline-field select {
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    font-family: inherit;
+  }
+
+  .verified-tag {
+    font-size: 0.78rem;
+    color: var(--accent-cyan);
+  }
+
+  .brand-cell-link {
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+
+  .cell-note {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .action-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .coupon-pill {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: var(--accent-cyan-soft);
+    color: var(--accent-cyan);
+    padding: 3px 7px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+</style>

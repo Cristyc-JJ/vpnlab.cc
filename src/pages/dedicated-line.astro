@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import LineArchitectureDiagram from '../components/LineArchitectureDiagram.astro';
+import { BRANDS } from '../data/brands';
+---
+
+<BaseLayout
+  title="专线机场推荐：IPLC与IEPL专线机场架构与品牌对比｜网梯实验室"
+  description="解析IPLC与IEPL专线机场的工作原理、适用场景与12家专线/混合专线机场品牌对比。"
+  canonicalPath="/dedicated-line/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场推荐', href: '/airport/' }, { label: '专线机场' }]} />
+    <span class="section-kicker">DEDICATED LINES</span>
+    <h1>IPLC / IEPL 专线机场推荐与架构解析</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      IPLC（国际私有租用线路）与 IEPL（国际以太网专线）通过运营商内网点对点跨区传输，相比普通公网直连更能减少晚高峰国际出口丢包。
+    </p>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <LineArchitectureDiagram />
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>专线类别</th>
+            <th>节点规模</th>
+            <th>倍率</th>
+            <th>月付起步</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            BRANDS.map((b) => (
+              <tr>
+                <td>
+                  <a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a>
+                  {b.isFeatured && <span class="badge badge-featured" style="margin-left:6px;">主推</span>}
+                </td>
+                <td>{b.lineType}</td>
+                <td>{b.nodeCountLabel}</td>
+                <td class="mono">{b.multiplier ?? '以面板为准'}</td>
+                <td class="mono">¥{b.monthlyStartPrice}/月</td>
+                <td><a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow">官网 ↗</a></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="内容编辑规范｜网梯实验室"
+  description="网梯实验室（vpnlab.cc）内容编辑规范：五级信息来源标注、不虚构实测数据承诺、月度核验机制与标题/关键词隔离原则。"
+  canonicalPath="/editorial-policy/"
+  isDocPage={true}
+>
+  <div class="vp-container" style="padding-block: 28px 56px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '编辑规范' }]} />
+    <h1 style="margin:0 0 14px;">网梯实验室内容编辑规范</h1>
+    <div class="card prose" style="max-width:none;">
+      <h2>1. 五级信息可信度区分</h2>
+      <p>为确保读者能够清晰识别每一条数据的来源边界，本站所有品牌档案与评测文章均严格区分以下五类口径：</p>
+      <ul>
+        <li><strong>品牌官方资料：</strong>直接来源于品牌官方注册页面或控制台公开条款的字段（如注册链接、协议支持说明）。</li>
+        <li><strong>第三方资料：</strong>交叉采集自行业公开数据库（如 `fanqiangjichang.cc`、`jichangssr.vip`）的参考价格与节点规模。</li>
+        <li><strong>编辑整理：</strong>网梯实验室编辑部根据公开参数计算的每 GB 参考单价、适用人群分类与避坑提示。</li>
+        <li><strong>独立实测：</strong>仅在完成多运营商连续采样并记录测试环境、日期与客户端时才标注为独立实测；未完成前绝不虚构任何测速数字。</li>
+        <li><strong>资料待核实：</strong>当外部公开信息缺失完整档位或不同来源存在版本差异时（如部分二线品牌仅公开起步价），明确标注待核实。</li>
+      </ul>
+      <h2>2. 月度维护与修改历史</h2>
+      <p>网梯实验室建立月度复核机制，定期检查 12 家收录品牌的套餐价格、优惠码、官网可用性与线路说明。无实质变化时不会伪造最新更新日期。</p>
+    </div>
+  </div>
+</BaseLayout>

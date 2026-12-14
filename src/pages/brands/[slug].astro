@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BrandDetailView from '../../components/BrandDetailView.astro';
+import DocTocAside from '../../components/DocTocAside.astro';
+import { BRANDS, type AirportBrand } from '../../data/brands';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: AirportBrand;
+}
+
+const { brand } = Astro.props;
+
+const brandHeadings = [
+  { depth: 2, slug: 'brand-specs', text: '核心技术参数与服务档案' },
+  { depth: 2, slug: 'brand-plans', text: '公开套餐与价格明细' },
+  { depth: 2, slug: 'brand-pros-cons', text: '优势与限制分析' },
+  { depth: 2, slug: 'brand-faq', text: `${brand.name} 常见问题` },
+];
+---
+
+<BaseLayout
+  title={`${brand.name}机场档案：套餐价格、线路协议与优惠码｜网梯实验室`}
+  description={`${brand.name}（Archive #${String(brand.order).padStart(2, '0')}）完整品牌档案：${brand.lineType}，月付 ¥${brand.monthlyStartPrice} 起，支持 ${brand.protocols.join('/')}，含套餐明细与购买注意事项。`}
+  canonicalPath={`/brands/${brand.slug}/`}
+  isDocPage={true}
+>
+  <div class="vp-container">
+    <div class="vp-doc-layout">
+      <div class="vp-doc-main">
+        <Breadcrumbs
+          items={[
+            { label: '首页', href: '/' },
+            { label: '机场品牌库', href: '/brands/' },
+            { label: brand.name },
+          ]}
+        />
+        <BrandDetailView brand={brand} />
+      </div>
+
+      <DocTocAside
+        headings={brandHeadings}
+        extraTitle={`主推档案：${brand.name}`}
+        extraHref={brand.registerUrl}
+        extraLabel={`前往 ${brand.name} 官方入口 ↗`}
+      />
+    </div>
+  </div>
+</BaseLayout>

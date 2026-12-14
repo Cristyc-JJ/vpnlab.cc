@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import DocTocAside from '../components/DocTocAside.astro';
+
+const externalRiskList = [
+  {
+    name: 'CAC',
+    status: '预警',
+    date: '2026-06-30 起',
+    reason: '官网无法访问；公开资料显示与已确认停服的奈云存在同主体联动风险。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: '奈云',
+    status: '跑路',
+    date: '2026-06-09 起',
+    reason: '官网无法访问、节点不可用、订阅失效且客服失联，关联频道确认停服。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: 'Koodog',
+    status: '高度疑似',
+    date: '2026-06-01',
+    reason: '用户反馈官网异常跳转、订阅不可用及集中报障，运营方尚未发布正式说明。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: 'OKAC',
+    status: '预警',
+    date: '2026-05-11 起',
+    reason: '多线路反复故障与补单异常，且与奈云、CAC 存在同主体关联记录。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: '小火箭（同名低价机场）',
+    status: '高危',
+    date: '2026 年初起',
+    reason: '大面积节点长期标红卡顿，工单系统长期无回复。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: 'Crelay',
+    status: '预警',
+    date: '2026-04 起',
+    reason: '节点大面积异常不稳定，工单无人响应，官网仍处于可访问状态。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: '蜜糖云',
+    status: '跑路',
+    date: '2026-04-03',
+    reason: '全部节点离线、工单长期不回复，仅剩官网页面可打开。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: '忍者云',
+    status: '跑路',
+    date: '2026-04-10',
+    reason: '长期断连后工单与邮件全面失联，官方通知频道停止更新。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: 'Lray',
+    status: '高危',
+    date: '2026-02-28 起',
+    reason: '线路长期不可用、专用客户端失效，工单超时无回复但官网仍可下单。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: '洞墙（DlerCloud）',
+    status: '跑路',
+    date: '2026-02-26',
+    reason: '官网彻底无法打开、节点全部失效且运营团队失联。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: '小牛云',
+    status: '跑路',
+    date: '2025-12-01 起',
+    reason: '节点长期不可用且客服停止回复，官网支付入口仍处于开启状态。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: '阿童木',
+    status: '高危',
+    date: '2025-02-23 起',
+    reason: '大片节点无法连接、客服完全失联，官网仍保留收款通道。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: 'SFCloud / FCCloud',
+    status: '跑路',
+    date: '2025-02-11',
+    reason: '官网失效、全线节点停止服务且工单无人处理。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+  {
+    name: 'EFCloud',
+    status: '跑路',
+    date: '2025-01-25',
+    reason: '服务全面不可用并发布迁移停服说明。',
+    source: '第三方公开风险汇总（ermao.net）',
+  },
+];
+
+const headings = [
+  { depth: 2, slug: 'risk-types', text: '风险观察分类标准' },
+  { depth: 2, slug: 'risk-list', text: '2025-2026 外部高危与跑路机场观察名单' },
+  { depth: 2, slug: 'risk-rules', text: '防跑路与低风险使用四条准则' },
+];
+---
+
+<BaseLayout
+  title="机场风险预警中心：2025-2026高危与跑路机场观察名单｜网梯实验室"
+  description="网梯实验室机场风险预警中心：整理2025-2026年已确认失联、停服及高危异常的外部机场观察名单，标注更新日期与证据来源，并提供防跑路止损指南。"
+  canonicalPath="/risk-warning/"
+  isDocPage={true}
+>
+  <div class="vp-container">
+    <div class="vp-doc-layout">
+      <div class="vp-doc-main">
+        <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '风险预警中心' }]} />
+        <h1 style="margin:0 0 8px; font-size:clamp(1.45rem, 2.6vw, 1.9rem);">机场风险预警与异常观察中心</h1>
+        <p class="section-desc" style="margin-bottom: 24px;">
+          本中心整理 2025–2026 年公开可查的外部失联、停服与高危异常机场观察名单（参考第三方公开跑路汇总，更新基准：2026-11-23 / 2026-12-14 同步），坚持<strong>客观证据原则，不凭空判定任何正常运营品牌跑路</strong>。本站收录推荐的 12 家机场品牌均未出现在下列异常名单中。
+        </p>
+
+        <section id="risk-types" class="grid-4" style="margin-bottom: 28px;">
+          <div class="card">
+            <span class="badge badge-warn">预警</span>
+            <h2 style="font-size:1.02rem; margin:10px 0 6px;">官网异常</h2>
+            <p style="margin:0; font-size:0.86rem; color:var(--vp-c-text-2);">域名长期无法访问、跳转异常或同主体项目出现停服联动。</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-warn">高危</span>
+            <h2 style="font-size:1.02rem; margin:10px 0 6px;">订阅与节点大面积失效</h2>
+            <p style="margin:0; font-size:0.86rem; color:var(--vp-c-text-2);">节点长期全红、工单超过 48 小时不回但官网仍在收款。</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-warn">跑路</span>
+            <h2 style="font-size:1.02rem; margin:10px 0 6px;">服务完全中断</h2>
+            <p style="margin:0; font-size:0.86rem; color:var(--vp-c-text-2);">官网失联、节点全灭、通知频道停更或发布停服通知。</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-cyan">事实依据</span>
+            <h2 style="font-size:1.02rem; margin:10px 0 6px;">证据来源透明</h2>
+            <p style="margin:0; font-size:0.86rem; color:var(--vp-c-text-2);">每条记录均标注出现问题时间与第三方公开风险观察出处。</p>
+          </div>
+        </section>
+
+        <section id="risk-list" style="margin-bottom: 28px;">
+          <h2 style="font-size:1.2rem; margin:0 0 12px;">2025-2026 外部高危与跑路机场观察名单（14 项）</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>序号</th>
+                  <th>机场名称</th>
+                  <th>观察状态</th>
+                  <th>记录时间</th>
+                  <th>主要异常表现与事实依据</th>
+                  <th>证据来源</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  externalRiskList.map((r, i) => (
+                    <tr>
+                      <td class="mono">{i + 1}</td>
+                      <td><strong>{r.name}</strong></td>
+                      <td><span class="badge badge-warn">{r.status}</span></td>
+                      <td class="mono">{r.date}</td>
+                      <td>{r.reason}</td>
+                      <td style="font-size:0.82rem;">{r.source}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="risk-rules" class="card prose" style="max-width:none;">
+          <h2>防跑路与低风险使用四条准则</h2>
+          <ol>
+            <li><strong>首选月付试错：</strong>任何品牌首次购买优先月付（如<a href="/brands/edgenova/">边缘节点</a>月付 ¥15 起，极界·标准 ¥22，8 折码 <code class="mono">xk808</code>），不因低价折扣盲目购买多年付或所谓“永久会员”。</li>
+            <li><strong>密码严格隔离：</strong>注册任何机场面板时使用独立随机密码，切勿复用常用邮箱或支付密码。</li>
+            <li><strong>保留备用节点：</strong>高频跨境办公用户建议额外准备一条按量计费或不限时流量包作为应急冗余。</li>
+            <li><strong>区分单点故障与跑路：</strong>本地 DNS 污染或订阅域名被拦截也会导致更新失败，建议先参照<a href="/connection-help/">连接排错工具</a>排查。</li>
+          </ol>
+        </section>
+      </div>
+
+      <DocTocAside
+        headings={headings}
+        extraTitle="查看推荐在售品牌档案"
+        extraHref="/brands/edgenova/"
+        extraLabel="边缘节点官方档案 →"
+      />
+    </div>
+  </div>
+</BaseLayout>

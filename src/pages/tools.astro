@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ClientSelectorInteractive from '../components/ClientSelectorInteractive.astro';
+---
+
+<BaseLayout
+  title="科学上网工具汇总：客户端、订阅排查、流量计算与对比中心｜网梯实验室"
+  description="网梯实验室工具汇总中心：整合Windows/macOS/Android/iOS客户端选型、连接排错工具、机场横向对比、月度流量需求计算器与网络知识导航。"
+  canonicalPath="/tools/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '工具汇总' }]} />
+    <span class="section-kicker">TOOLS & UTILITIES HUB</span>
+    <h1>科学上网工具与站内实用助手汇总</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      一站式汇总各操作系统主流开源代理客户端、订阅连接排错工具、品牌比价与流量估算工具。
+    </p>
+
+    <ClientSelectorInteractive />
+
+    <h2 class="section-title" style="margin: 32px 0 16px;">站内交互决策与排错工具</h2>
+    <div class="grid-3">
+      <a href="/connection-help/" class="card">
+        <span class="badge badge-cyan">交互排错</span>
+        <h3 style="margin:8px 0 6px;">连接排错诊断器</h3>
+        <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">按 Clash / Shadowrocket / v2rayNG 与故障现象快速定位节点超时或订阅更新失败原因。</p>
+      </a>
+      <a href="/price/#brand-compare-widget" class="card">
+        <span class="badge badge-cyan">横向对比</span>
+        <h3 style="margin:8px 0 6px;">三品牌同屏对比工具</h3>
+        <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">从 12 家档案中任选 3 家对比线路、协议、倍率、优惠码与月付起步价。</p>
+      </a>
+      <a href="/price/#traffic-calculator" class="card">
+        <span class="badge badge-cyan">配额测算</span>
+        <h3 style="margin:8px 0 6px;">月度流量需求计算器</h3>
+        <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">根据网页、1080P/4K 视频、同步频率与倍率估算每月所需 GB 配额。</p>
+      </a>
+    </div>
+
+    <h2 class="section-title" style="margin: 32px 0 16px;">主流客户端教程直达</h2>
+    <div class="grid-4">
+      <a href="/articles/clash-verge-rev-guide/" class="card"><strong>Clash Verge Rev</strong><span>Win / macOS 首选</span></a>
+      <a href="/articles/shadowrocket-guide/" class="card"><strong>Shadowrocket</strong><span>iPhone / iPad 小火箭</span></a>
+      <a href="/articles/v2rayn-guide/" class="card"><strong>v2rayN</strong><span>Windows 多内核</span></a>
+      <a href="/articles/v2rayng-guide/" class="card"><strong>v2rayNG</strong><span>Android 开源轻量</span></a>
+      <a href="/articles/flclash-guide/" class="card"><strong>FlClash</strong><span>跨平台 Mihomo</span></a>
+      <a href="/articles/stash-guide/" class="card"><strong>Stash</strong><span>iOS / macOS Clash</span></a>
+      <a href="/articles/sing-box-guide/" class="card"><strong>sing-box</strong><span>现代通用内核</span></a>
+      <a href="/articles/mihomo-core-guide/" class="card"><strong>Mihomo 内核</strong><span>规则与 DNS 进阶</span></a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .grid-4 .card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--ink-primary);
+    text-decoration: none !important;
+  }
+  .grid-4 .card span {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+</style>

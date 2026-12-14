@@ -1,0 +1,14 @@
+competitor,url,page_type,title,status,notes
+jichangu.wiki,https://jichangu.wiki/,home,机场推荐 2026：15 家好用的机场...,200,34选15结论表+14场景入口
+jichangu.wiki,https://jichangu.wiki/paihang/,ranking,机场排行榜 2026：34 家机场推荐排名与价格对比,200,含100分综合分与五梯队
+jichangu.wiki,https://jichangu.wiki/jichangku/,database,机场大全 2026：机场库,200,103个套餐/Dataset Schema
+jichangu.wiki,https://jichangu.wiki/fangfa/,methodology,测评方法：机场U百科的推荐顺序、数据来源与测速说明,200,六类信源区分
+jichangu.wiki,https://jichangu.wiki/bikeng/,risk,机场跑路预警 2026,200,异常观察记录与止损指南
+jichangtizi.net,https://jichangtizi.net/,home,首页（10主推+42家对比表）,200,10家推荐卡+42行全景表
+jichangtizi.net,https://jichangtizi.net/recommend/best-airports/,pillar,最佳机场推荐（21906字）,200,详情页存在DOM阅读隔离限制
+jichangtizi.net,https://jichangtizi.net/airport-ranking/,ranking,机场排行榜（10582字）,200,8维100分矩阵
+jichangtizi.net,https://jichangtizi.net/tutorials/shadowrocket/,tutorial,Shadowrocket教程（15182字）,200,长篇教程
+eoht.net,https://eoht.net/serve/airport/summary,pillar,机场汇总（43家/97张表）,200,56001字符全周期表
+eoht.net,https://eoht.net/serve/airport/coupons,promo,机场优惠码汇总,200,一键复制与适用规则
+eoht.net,https://eoht.net/serve/airport/cards,directory,机场卡片浏览页,200,最低折合月价对比
+eoht.net,https://eoht.net/llms.txt,ai-index,全站 Markdown 目录索引,200,31399字节 AI 爬虫索引

@@ -1,0 +1,77 @@
+---
+interface Props {
+  title: string;
+  categoryLabel: string;
+  updatedDate: string;
+  accent?: 'blue' | 'cyan';
+}
+
+const { title, categoryLabel, updatedDate, accent = 'cyan' } = Astro.props;
+---
+
+<div class={`article-cover accent-${accent}`} role="img" aria-label={`${title} 封面`}>
+  <div class="cover-grid" aria-hidden="true"></div>
+  <div class="cover-inner">
+    <div class="cover-top">
+      <span class="cover-kicker mono">VPNLAB.CC · 技术编辑部</span>
+      <span class="cover-date mono">{updatedDate}</span>
+    </div>
+    <div class="cover-badge">{categoryLabel}</div>
+    <p class="cover-title">{title}</p>
+  </div>
+</div>
+
+<style>
+  .article-cover {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #0B1F3A 0%, #16335B 65%, #0E7490 100%);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .article-cover.accent-blue {
+    background: linear-gradient(135deg, #0B1F3A 0%, #1E3A8A 65%, #2563EB 100%);
+  }
+  .cover-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+  .cover-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.74rem;
+    color: #93C5FD;
+    margin-bottom: 10px;
+  }
+  .cover-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #E0F2FE;
+    margin-bottom: 8px;
+  }
+  .cover-title {
+    margin: 0;
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: #FFFFFF;
+  }
+</style>

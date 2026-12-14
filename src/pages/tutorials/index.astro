@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ClientSelectorInteractive from '../../components/ClientSelectorInteractive.astro';
+import { getCollection } from 'astro:content';
+
+const tutorials = (await getCollection('articles')).filter((a) => a.data.category === 'tutorial');
+---
+
+<BaseLayout
+  title="客户端教程中心：Clash Verge Rev、Shadowrocket、v2rayN与sing-box｜网梯实验室"
+  description="汇总Windows、macOS、Android与iOS全平台科学上网客户端教程，包含Clash Verge Rev、Mihomo、Shadowrocket、Stash、sing-box、v2rayN、v2rayNG与FlClash。"
+  canonicalPath="/tutorials/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '客户端教程' }]} />
+    <span class="section-kicker">CLIENT TUTORIALS · 10 GUIDES</span>
+    <h1>全平台客户端下载与订阅配置教程</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      按操作系统分类整理主流代理客户端的安装包选择、机场订阅导入、规则分流与 TUN 模式开启步骤。
+    </p>
+
+    <ClientSelectorInteractive />
+
+    <div class="grid-3" style="margin-top: 24px; margin-bottom: 28px;">
+      <a href="/tutorials/windows/" class="card">
+        <h2>Windows / macOS 桌面教程</h2>
+        <p>Clash Verge Rev、Mihomo 内核、v2rayN 与 FlClash 配置指南。</p>
+      </a>
+      <a href="/tutorials/android/" class="card">
+        <h2>Android 安卓端教程</h2>
+        <p>v2rayNG、FlClash、sing-box 订阅导入与后台保活设置。</p>
+      </a>
+      <a href="/tutorials/ios/" class="card">
+        <h2>iOS / iPadOS 苹果端教程</h2>
+        <p>Shadowrocket（小火箭）、Stash 订阅导入与分流规则。</p>
+      </a>
+    </div>
+
+    <h2 class="section-title" style="margin-bottom: 16px;">全部客户端教程清单（10 篇）</h2>
+    <div class="grid-2">
+      {
+        tutorials.map((t) => (
+          <article class="card">
+            <span class="badge badge-cyan">{t.data.platform?.toUpperCase() ?? 'ALL'}</span>
+            <h3 style="margin: 8px 0 6px;"><a href={`/articles/${t.id}/`}>{t.data.title}</a></h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--ink-secondary);">{t.data.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

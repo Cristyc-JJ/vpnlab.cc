@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BrandDirectoryInteractive from '../../components/BrandDirectoryInteractive.astro';
+import { BRANDS, VERIFIED_DATE } from '../../data/brands';
+
+const datasetSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: '网梯实验室 12 家机场品牌档案数据库',
+  description: '收录边缘节点、极连云、光年梯、速界、快狸、可信云等12家机场品牌的线路架构、协议、月付/年付套餐、优惠码与核验状态数据集。',
+  url: 'https://vpnlab.cc/brands/',
+  dateModified: VERIFIED_DATE,
+  creator: { '@type': 'Organization', name: '网梯实验室' },
+  variableMeasured: ['月付起步价', '流量配额', '线路类型', '支持协议', '流量倍率'],
+};
+---
+
+<BaseLayout
+  title="机场品牌库：12家机场档案大全与参数检索｜网梯实验室"
+  description="网梯实验室机场品牌数据库，固定收录边缘节点、极连云、光年梯、速界、快狸、可信云等12家品牌，支持按名称、线路、协议与月付预算实时筛选。"
+  canonicalPath="/brands/"
+  jsonLd={datasetSchema}
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场品牌库' }]} />
+    <span class="section-kicker">BRAND ARCHIVE · 12 PROVIDERS</span>
+    <h1>机场品牌数据库（12 家完整档案）</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      按固定编号 01–12 收录 12 家机场品牌，提供统一口径的线路架构、协议支持、公开价格与核验备注。其中<strong>边缘节点</strong>为全站唯一重点主推。
+    </p>
+    <BrandDirectoryInteractive />
+  </div>
+</BaseLayout>

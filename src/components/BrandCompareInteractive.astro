@@ -1,0 +1,145 @@
+---
+import { BRANDS } from '../data/brands';
+
+const compactBrands = BRANDS.map((b) => ({
+  slug: b.slug,
+  order: b.order,
+  name: b.name,
+  lineType: b.lineType,
+  nodeCountLabel: b.nodeCountLabel,
+  protocols: b.protocols.join(' / '),
+  multiplier: b.multiplier ?? '以官网面板为准',
+  deviceLimit: b.deviceLimit ?? '以官网面板为准',
+  monthlyStartPrice: `¥${b.monthlyStartPrice}/月`,
+  discountedMonthlyStart: b.discountedMonthlyStart ? `¥${b.discountedMonthlyStart}/月` : '-',
+  couponCode: b.couponCode ?? '-',
+  hasYearly: b.hasYearly ? '支持' : '以官网为准',
+  hasOneTime: b.hasOneTime ? '支持' : '暂未公开',
+  registerUrl: b.registerUrl,
+}));
+---
+
+<div class="compare-widget card" id="brand-compare-widget">
+  <div class="compare-selectors">
+    <label>
+      <span>对比品牌 A</span>
+      <select id="cmp-a">
+        {BRANDS.map((b) => <option value={b.slug} selected={b.slug === 'edgenova'}>#{String(b.order).padStart(2, '0')} {b.name}</option>)}
+      </select>
+    </label>
+    <label>
+      <span>对比品牌 B</span>
+      <select id="cmp-b">
+        {BRANDS.map((b) => <option value={b.slug} selected={b.slug === 'jilianyun'}>#{String(b.order).padStart(2, '0')} {b.name}</option>)}
+      </select>
+    </label>
+    <label>
+      <span>对比品牌 C</span>
+      <select id="cmp-c">
+        {BRANDS.map((b) => <option value={b.slug} selected={b.slug === 'lightyear'}>#{String(b.order).padStart(2, '0')} {b.name}</option>)}
+      </select>
+    </label>
+  </div>
+
+  <div class="table-wrap">
+    <table id="compare-result-table">
+      <thead>
+        <tr>
+          <th>对比维度</th>
+          <th id="cmp-th-a">边缘节点</th>
+          <th id="cmp-th-b">极连云</th>
+          <th id="cmp-th-c">光年梯</th>
+        </tr>
+      </thead>
+      <tbody id="cmp-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script define:vars={{ compactBrands }}>
+  const map = new Map(compactBrands.map((b) => [b.slug, b]));
+  const selA = document.getElementById('cmp-a');
+  const selB = document.getElementById('cmp-b');
+  const selC = document.getElementById('cmp-c');
+  const thA = document.getElementById('cmp-th-a');
+  const thB = document.getElementById('cmp-th-b');
+  const thC = document.getElementById('cmp-th-c');
+  const tbody = document.getElementById('cmp-tbody');
+
+  const fields = [
+    ['档案编号', 'order', (v) => `#${String(v).padStart(2, '0')}`],
+    ['线路架构', 'lineType'],
+    ['公开节点规模', 'nodeCountLabel'],
+    ['支持协议', 'protocols'],
+    ['流量倍率', 'multiplier'],
+    ['设备限制', 'deviceLimit'],
+    ['月付原价起步', 'monthlyStartPrice'],
+    ['优惠后月付参考', 'discountedMonthlyStart'],
+    ['参考优惠码', 'couponCode'],
+    ['年付支持', 'hasYearly'],
+    ['一次性流量包', 'hasOneTime'],
+  ];
+
+  function renderCompare() {
+    const a = map.get(selA.value);
+    const b = map.get(selB.value);
+    const c = map.get(selC.value);
+    if (!a || !b || !c || !tbody) return;
+    thA.textContent = a.name;
+    thB.textContent = b.name;
+    thC.textContent = c.name;
+
+    tbody.innerHTML = fields
+      .map(([label, key, fmt]) => {
+        const va = fmt ? fmt(a[key]) : a[key];
+        const vb = fmt ? fmt(b[key]) : b[key];
+        const vc = fmt ? fmt(c[key]) : c[key];
+        return `<tr><td><strong>${label}</strong></td><td>${va}</td><td>${vb}</td><td>${vc}</td></tr>`;
+      })
+      .join('') +
+      `<tr><td><strong>详情与入口</strong></td>
+        <td><a href="/brands/${a.slug}/">档案</a> · <a href="${a.registerUrl}" target="_blank" rel="noopener noreferrer nofollow">官网 ↗</a></td>
+        <td><a href="/brands/${b.slug}/">档案</a> · <a href="${b.registerUrl}" target="_blank" rel="noopener noreferrer nofollow">官网 ↗</a></td>
+        <td><a href="/brands/${c.slug}/">档案</a> · <a href="${c.registerUrl}" target="_blank" rel="noopener noreferrer nofollow">官网 ↗</a></td>
+      </tr>`;
+  }
+
+  selA?.addEventListener('change', renderCompare);
+  selB?.addEventListener('change', renderCompare);
+  selC?.addEventListener('change', renderCompare);
+  renderCompare();
+</script>
+
+<style>
+  .compare-selectors {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .compare-selectors {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .compare-selectors label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  .compare-selectors select {
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { BRANDS } from '../data/brands';
+
+const affordable = BRANDS.filter((b) => (b.discountedMonthlyStart ?? b.monthlyStartPrice) <= 18);
+---
+
+<BaseLayout
+  title="2026-2027便宜机场推荐：¥15-¥18高性价比月付机场对比｜网梯实验室"
+  description="筛选2026-2027年支持月付且起步门槛在¥15至¥18左右的高性价比机场品牌，对比流量配额、优惠码与购买避坑事项。"
+  canonicalPath="/cheap-airport/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场推荐', href: '/airport/' }, { label: '便宜机场推荐' }]} />
+    <span class="section-kicker">BUDGET AIRPORTS</span>
+    <h1>2026-2027 便宜机场推荐与高性价比月付对比</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      整理公开月付原价或叠加公开优惠码后在 <strong>¥18/月 及以下</strong> 的入门方案，适合轻量检索、备用订阅与低成本按月试错。
+    </p>
+
+    <div class="grid-3">
+      {
+        affordable.map((b) => (
+          <article class={`card ${b.isFeatured ? 'is-featured' : ''}`}>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <img src={b.logo} alt={`${b.name} Logo`} width="40" height="40" style="border-radius:8px;" />
+              <div>
+                <h2 style="margin:0; font-size:1.1rem;"><a href={`/brands/${b.slug}/`}>{b.name}</a></h2>
+                <small style="color:var(--ink-muted);">{b.lineCategory}</small>
+              </div>
+            </div>
+            <p style="font-size:0.9rem; color:var(--ink-secondary);">{b.tagline}</p>
+            <p class="mono" style="font-size:0.88rem;">
+              月付原价：¥{b.monthlyStartPrice} · 优惠后参考：¥{b.discountedMonthlyStart ?? b.monthlyStartPrice}/月
+            </p>
+            <div style="display:flex; gap:8px; margin-top:12px;">
+              <a href={`/brands/${b.slug}/`} class="btn btn-sm btn-secondary">品牌档案</a>
+              <a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-sm btn-primary">官网 ↗</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

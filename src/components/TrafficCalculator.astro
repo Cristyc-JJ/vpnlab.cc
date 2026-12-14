@@ -1,0 +1,144 @@
+<div class="calc-card card" id="traffic-calculator">
+  <h3>月度流量需求计算器</h3>
+  <p class="calc-sub">根据日常跨境网页检索、高清视频播放与云端同步习惯，估算每月所需机场流量配额。</p>
+
+  <div class="calc-grid">
+    <label>
+      <span>每天网页/AI 对话/办公（小时）：<strong class="mono" id="val-web">3</strong>h</span>
+      <input type="range" id="in-web" min="0" max="12" value="3" />
+    </label>
+    <label>
+      <span>每周 1080P/4K 视频播放（小时）：<strong class="mono" id="val-video">5</strong>h</span>
+      <input type="range" id="in-video" min="0" max="40" value="5" />
+    </label>
+    <label>
+      <span>每月软件更新与云盘同步（GB）：<strong class="mono" id="val-sync">15</strong>GB</span>
+      <input type="range" id="in-sync" min="0" max="200" step="5" value="15" />
+    </label>
+    <label>
+      <span>节点流量倍率（按 1x 或 2x 预留）：</span>
+      <select id="in-mult">
+        <option value="1">1x 倍率（如边缘节点 / 极连云 / 光年梯）</option>
+        <option value="1.5">1.5x 倍率预留</option>
+        <option value="2">2x 倍率预留</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="calc-result" id="traffic-calc-output">
+    <div>
+      <span class="calc-label">估算月度需求</span>
+      <strong class="mono calc-total" id="calc-gb-out">86 GB / 月</strong>
+    </div>
+    <p id="calc-tier-hint">
+      建议选择 <strong>100GB–150GB/月</strong> 档位（如 <a href="/brands/edgenova/">边缘节点 120GB/月 极界·标准套餐</a>）。
+    </p>
+  </div>
+</div>
+
+<script>
+  const inWeb = document.getElementById('in-web') as HTMLInputElement | null;
+  const inVideo = document.getElementById('in-video') as HTMLInputElement | null;
+  const inSync = document.getElementById('in-sync') as HTMLInputElement | null;
+  const inMult = document.getElementById('in-mult') as HTMLSelectElement | null;
+  const valWeb = document.getElementById('val-web');
+  const valVideo = document.getElementById('val-video');
+  const valSync = document.getElementById('val-sync');
+  const gbOut = document.getElementById('calc-gb-out');
+  const hintOut = document.getElementById('calc-tier-hint');
+
+  function recalcTraffic() {
+    const webH = Number(inWeb?.value ?? 3);
+    const vidH = Number(inVideo?.value ?? 5);
+    const syncGb = Number(inSync?.value ?? 15);
+    const mult = Number(inMult?.value ?? 1);
+
+    if (valWeb) valWeb.textContent = String(webH);
+    if (valVideo) valVideo.textContent = String(vidH);
+    if (valSync) valSync.textContent = String(syncGb);
+
+    // 网页/AI约 0.18GB/小时 * 30天；1080P/4K混合约 2.4GB/小时 * 4.3周
+    const rawGb = webH * 30 * 0.18 + vidH * 4.3 * 2.4 + syncGb;
+    const total = Math.ceil(rawGb * mult);
+
+    if (gbOut) gbOut.textContent = `${total} GB / 月`;
+    if (hintOut) {
+      if (total <= 60) {
+        hintOut.innerHTML = '建议选择 <strong>50GB–60GB/月</strong> 轻量档位（如快狸月猩小包、可信云小流量包，或按需使用边缘节点）。';
+      } else if (total <= 150) {
+        hintOut.innerHTML = '建议选择 <strong>100GB–150GB/月</strong> 主力档位（优先推荐 <a href="/brands/edgenova/">边缘节点 120GB/月 极界·标准套餐</a>）。';
+      } else if (total <= 300) {
+        hintOut.innerHTML = '建议选择 <strong>200GB–300GB/月</strong> 进阶档位（如极连云进阶版、光年梯晋级版或速界超速版）。';
+      } else {
+        hintOut.innerHTML = '建议选择 <strong>500GB–1TB/月</strong> 大流量档位（如极连云旗舰/尊享版、光年梯专业版或速界光速版）。';
+      }
+    }
+  }
+
+  [inWeb, inVideo, inSync].forEach((el) => el?.addEventListener('input', recalcTraffic));
+  inMult?.addEventListener('change', recalcTraffic);
+  recalcTraffic();
+</script>
+
+<style>
+  .calc-card h3 {
+    margin: 0 0 6px;
+  }
+  .calc-sub {
+    margin: 0 0 18px;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 768px) {
+    .calc-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .calc-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .calc-grid input[type='range'] {
+    width: 100%;
+    accent-color: var(--accent-blue);
+  }
+  .calc-grid select {
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+  }
+  .calc-result {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: var(--accent-blue-soft);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .calc-label {
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    margin-right: 10px;
+  }
+  .calc-total {
+    font-size: 1.4rem;
+    color: var(--accent-blue);
+  }
+  .calc-result p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-primary);
+  }
+</style>

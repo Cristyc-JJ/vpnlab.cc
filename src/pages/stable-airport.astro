@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { BRANDS } from '../data/brands';
+
+const stableBrands = BRANDS.filter((b) => b.lineCategory === 'IPLC' || b.lineCategory === 'IEPL');
+---
+
+<BaseLayout
+  title="2026-2027稳定机场推荐：IPLC与IEPL专线机场筛选｜网梯实验室"
+  description="面向远程办公、学术检索与主力科学上网需求的稳定机场推荐，重点筛选全线IPLC与IEPL专线架构品牌。"
+  canonicalPath="/stable-airport/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场推荐', href: '/airport/' }, { label: '稳定机场推荐' }]} />
+    <span class="section-kicker">STABILITY FIRST</span>
+    <h1>2026-2027 稳定机场推荐（IPLC / IEPL 专线优先）</h1>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      稳定性的核心底层在于传输架构是否避开公网国际出口拥堵。以下品牌均公开采用 IPLC 或 IEPL 专线传输，其中<strong>边缘节点</strong>为全站核心主推。
+    </p>
+
+    <div class="grid-3">
+      {
+        stableBrands.map((b) => (
+          <article class={`card ${b.isFeatured ? 'is-featured' : ''}`}>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <img src={b.logo} alt={`${b.name} Logo`} width="40" height="40" style="border-radius:8px;" />
+                <h2 style="margin:0; font-size:1.1rem;"><a href={`/brands/${b.slug}/`}>{b.name}</a></h2>
+              </div>
+              {b.isFeatured && <span class="badge badge-featured">重点主推</span>}
+            </div>
+            <p style="font-size:0.9rem; color:var(--ink-secondary);">{b.lineType} · {b.nodeCountLabel}</p>
+            <p class="mono" style="font-size:0.86rem;">月付 ¥{b.monthlyStartPrice} 起 · {b.protocols.join(' / ')}</p>
+            <div style="display:flex; gap:8px; margin-top:12px;">
+              <a href={`/brands/${b.slug}/`} class="btn btn-sm btn-secondary">详情</a>
+              <a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-sm btn-primary">官网 ↗</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

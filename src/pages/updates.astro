@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="站点更新记录｜网梯实验室"
+  description="记录网梯实验室（vpnlab.cc）品牌数据库、套餐价格核验与文章内容的历史更新日志。"
+  canonicalPath="/updates/"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '更新记录' }]} />
+    <span class="section-kicker">CHANGELOG</span>
+    <h1>网梯实验室更新记录</h1>
+    <div class="card prose" style="max-width:none; margin-top:16px;">
+      <h2>2026-12-14 · V1.0 正式上线</h2>
+      <ul>
+        <li>完成 12 家机场品牌档案库建设（边缘节点为唯一重点主推，固定排序 01–12）。</li>
+        <li>上线套餐价格中心、多品牌横向对比、月度流量需求计算器、客户端选择指南与机场选购向导。</li>
+        <li>发布 40 篇原创深度内容：8 篇支柱指南、12 篇品牌独立评测、10 篇客户端教程与 10 篇网络知识排查。</li>
+        <li>接入 Pagefind 全站静态索引搜索与完整 JSON-LD 结构化数据。</li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

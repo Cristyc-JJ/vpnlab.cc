@@ -1,0 +1,314 @@
+---
+import BrandLogo from './BrandLogo.astro';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="vp-navbar">
+  <div class="vp-navbar-inner">
+    <div class="vp-navbar-left">
+      <a href="/" class="vp-brand-link" aria-label="网梯实验室首页">
+        <BrandLogo size={28} />
+        <span class="vp-brand-name">网梯实验室</span>
+      </a>
+
+      <a href="/search/" class="vp-search-btn" aria-label="站内搜索">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <span class="vp-search-text">搜索文档</span>
+        <kbd class="vp-kbd">/</kbd>
+      </a>
+    </div>
+
+    <nav class="vp-nav-links" aria-label="主导航">
+      <a href="/" class={`vp-nav-item ${currentPath === '/' ? 'active' : ''}`}>首页</a>
+      <a href="/airport/" class={`vp-nav-item ${currentPath.startsWith('/airport') ? 'active' : ''}`}>机场推荐</a>
+      <a href="/brands/" class={`vp-nav-item ${currentPath.startsWith('/brands') ? 'active' : ''}`}>品牌库</a>
+      <a href="/price/" class={`vp-nav-item ${currentPath.startsWith('/price') ? 'active' : ''}`}>套餐价格</a>
+
+      <div class="vp-dropdown">
+        <button type="button" class="vp-nav-item vp-dropdown-btn" aria-expanded="false">
+          梯子与教程
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vp-dropdown-menu">
+          <a href="/tizi/">梯子推荐专题</a>
+          <a href="/vpn/">VPN 指南</a>
+          <a href="/vpn-vs-airport/">机场与 VPN 区别</a>
+          <a href="/tools/">工具汇总中心</a>
+          <a href="/tutorials/windows/">Windows / macOS 教程</a>
+          <a href="/tutorials/android/">Android 手机教程</a>
+          <a href="/tutorials/ios/">iOS 苹果手机教程</a>
+          <a href="/connection-help/">连接排错诊断</a>
+        </div>
+      </div>
+
+      <div class="vp-dropdown">
+        <button type="button" class="vp-nav-item vp-dropdown-btn" aria-expanded="false">
+          更多
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="vp-dropdown-menu vp-dropdown-right">
+          <a href="/ranking/">机场排行榜</a>
+          <a href="/reviews/">独立评测</a>
+          <a href="/knowledge/">网络知识库</a>
+          <a href="/subscription-guide/">机场订阅指南</a>
+          <a href="/risk-warning/">风险预警中心</a>
+          <a href="/methodology/">评测与证据标准</a>
+          <a href="/categories/">文章分类</a>
+          <a href="/tags/">标签索引</a>
+          <a href="/archives/">文章归档</a>
+          <a href="/about/">关于我们</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="vp-mobile-actions">
+      <a href="/search/" class="vp-mobile-search" aria-label="站内搜索">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+      </a>
+      <button
+        type="button"
+        class="vp-hamburger"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="打开导航菜单"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav-drawer" class="vp-mobile-drawer" hidden>
+    <div class="vp-mobile-drawer-grid">
+      <a href="/">首页</a>
+      <a href="/airport/">机场推荐</a>
+      <a href="/brands/">机场品牌库</a>
+      <a href="/price/">套餐价格</a>
+      <a href="/ranking/">机场排行榜</a>
+      <a href="/reviews/">独立评测</a>
+      <a href="/tizi/">梯子推荐</a>
+      <a href="/vpn/">VPN指南</a>
+      <a href="/tutorials/">客户端教程</a>
+      <a href="/tools/">工具汇总</a>
+      <a href="/knowledge/">网络知识</a>
+      <a href="/connection-help/">连接排错</a>
+      <a href="/risk-warning/">风险预警</a>
+      <a href="/methodology/">评测方法</a>
+      <a href="/categories/">分类目录</a>
+      <a href="/archives/">文章归档</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  if (btn && drawer) {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      drawer.hidden = open;
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      window.location.href = '/search/';
+    }
+  });
+</script>
+
+<style>
+  .vp-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--vp-nav-height);
+    background: var(--vp-c-bg);
+    border-bottom: 1px solid var(--vp-c-divider);
+  }
+  .vp-navbar-inner {
+    max-width: 1366px;
+    height: 100%;
+    margin: 0 auto;
+    padding-inline: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  @media (min-width: 1024px) {
+    .vp-navbar-inner {
+      padding-inline: 24px;
+    }
+  }
+  .vp-navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .vp-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--vp-c-text-1);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+  .vp-search-btn {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--vp-c-bg-alt);
+    border: 1px solid var(--vp-c-divider);
+    color: var(--vp-c-text-3);
+    font-size: 0.84rem;
+    text-decoration: none !important;
+  }
+  @media (min-width: 768px) {
+    .vp-search-btn {
+      display: inline-flex;
+    }
+  }
+  .vp-search-btn:hover {
+    border-color: var(--vp-c-brand-1);
+    color: var(--vp-c-text-1);
+  }
+  .vp-kbd {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--vp-c-border);
+    background: var(--vp-c-bg);
+  }
+  .vp-nav-links {
+    display: none;
+    align-items: center;
+    gap: 4px;
+  }
+  @media (min-width: 1024px) {
+    .vp-nav-links {
+      display: flex;
+    }
+  }
+  .vp-nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--vp-c-text-1);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+  .vp-nav-item:hover,
+  .vp-nav-item.active {
+    color: var(--vp-c-brand-1);
+  }
+  .vp-dropdown {
+    position: relative;
+  }
+  .vp-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 190px;
+    padding: 8px;
+    background: var(--vp-c-bg);
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    z-index: 60;
+  }
+  .vp-dropdown-right {
+    left: auto;
+    right: 0;
+  }
+  .vp-dropdown:hover .vp-dropdown-menu,
+  .vp-dropdown:focus-within .vp-dropdown-menu {
+    display: flex;
+    flex-direction: column;
+  }
+  .vp-dropdown-menu a {
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--vp-c-text-1);
+    text-decoration: none !important;
+  }
+  .vp-dropdown-menu a:hover {
+    background: var(--vp-c-bg-alt);
+    color: var(--vp-c-brand-1);
+  }
+  .vp-mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  @media (min-width: 1024px) {
+    .vp-mobile-actions {
+      display: none;
+    }
+  }
+  .vp-mobile-search,
+  .vp-hamburger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid var(--vp-c-divider);
+    background: var(--vp-c-bg);
+    color: var(--vp-c-text-1);
+    cursor: pointer;
+  }
+  .vp-mobile-drawer {
+    position: absolute;
+    top: var(--vp-nav-height);
+    left: 0;
+    right: 0;
+    background: var(--vp-c-bg);
+    border-bottom: 1px solid var(--vp-c-divider);
+    padding: 14px 16px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  }
+  .vp-mobile-drawer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .vp-mobile-drawer-grid a {
+    padding: 9px 10px;
+    border-radius: 6px;
+    background: var(--vp-c-bg-alt);
+    color: var(--vp-c-text-1);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none !important;
+  }
+</style>

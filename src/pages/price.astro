@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PriceCenterInteractive from '../components/PriceCenterInteractive.astro';
+import BrandCompareInteractive from '../components/BrandCompareInteractive.astro';
+import TrafficCalculator from '../components/TrafficCalculator.astro';
+import DocTocAside from '../components/DocTocAside.astro';
+
+const headings = [
+  { depth: 2, slug: 'price-table', text: '全品牌套餐价格筛选表' },
+  { depth: 2, slug: 'brand-compare', text: '多品牌横向对比' },
+  { depth: 2, slug: 'traffic-calc', text: '月度流量需求计算器' },
+];
+---
+
+<BaseLayout
+  title="机场套餐价格中心：月付、季付、年付与每GB成本对比｜网梯实验室"
+  description="汇总12家机场公开套餐价格，固定按月付、季付、半年付、年付、一次性流量包顺序展示，支持每GB单价计算、多品牌横向对比与月度流量需求测算。"
+  canonicalPath="/price/"
+  isDocPage={true}
+>
+  <div class="vp-container">
+    <div class="vp-doc-layout">
+      <div class="vp-doc-main">
+        <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '套餐价格中心' }]} />
+        <h1 style="margin:0 0 8px; font-size:clamp(1.45rem, 2.6vw, 1.9rem);">机场套餐价格中心与横向对比工具</h1>
+        <p class="section-desc" style="margin-bottom:24px;">
+          严格区分「月付 → 季付 → 半年付 → 年付 → 一次性」，不将年付均价伪装为月付价格。支持每 GB 成本测算与三品牌同屏比较。
+        </p>
+
+        <section id="price-table" style="margin-bottom:28px;">
+          <h2 style="font-size:1.2rem; margin:0 0 12px;">全品牌套餐价格筛选表</h2>
+          <PriceCenterInteractive />
+        </section>
+
+        <section id="brand-compare" style="margin-bottom:28px;">
+          <h2 style="font-size:1.2rem; margin:0 0 12px;">机场多品牌横向对比</h2>
+          <BrandCompareInteractive />
+        </section>
+
+        <section id="traffic-calc">
+          <h2 style="font-size:1.2rem; margin:0 0 12px;">月度流量需求计算器</h2>
+          <TrafficCalculator />
+        </section>
+      </div>
+
+      <DocTocAside
+        headings={headings}
+        extraTitle="核对购买前防跑路原则"
+        extraHref="/risk-warning/"
+        extraLabel="查看风险预警中心 →"
+      />
+    </div>
+  </div>
+</BaseLayout>

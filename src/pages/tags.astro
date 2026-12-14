@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BlogSidebar from '../components/BlogSidebar.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('articles');
+const tagMap = new Map<string, typeof articles>();
+for (const a of articles) {
+  for (const kw of a.data.keywords) {
+    const list = tagMap.get(kw) ?? [];
+    list.push(a);
+    tagMap.set(kw, list);
+  }
+}
+const sortedTags = Array.from(tagMap.entries()).sort((a, b) => b[1].length - a[1].length);
+---
+
+<BaseLayout
+  title="全站标签索引｜网梯实验室"
+  description="按关键词标签浏览网梯实验室全部 40 篇机场推荐、品牌评测、客户端教程与网络知识文章。"
+  canonicalPath="/tags/"
+>
+  <div class="vp-container">
+    <div class="vp-posts-layout">
+      <div class="vp-posts-main">
+        <div class="card">
+          <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '标签索引' }]} />
+          <h1 style="margin:0 0 12px; font-size:1.5rem;">全站标签索引（{sortedTags.length} 个标签）</h1>
+          <div class="tag-cloud" id="tag-cloud">
+            {
+              sortedTags.map(([tag, list]) => (
+                <a href={`#tag-${encodeURIComponent(tag)}`} class="tag-pill">
+                  <span>{tag}</span>
+                  <span class="mono tag-count">{list.length}</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:18px;">
+          {
+            sortedTags.slice(0, 24).map(([tag, list]) => (
+              <section id={`tag-${encodeURIComponent(tag)}`} style="padding-bottom:12px; border-bottom:1px solid var(--vp-c-divider);">
+                <h2 style="margin:0 0 8px; font-size:1.05rem;">
+                  {tag} <span class="mono" style="font-size:0.82rem; color:var(--vp-c-text-3);">({list.length} 篇)</span>
+                </h2>
+                <ul style="margin:0; padding-left:1.3em; font-size:0.9rem;">
+                  {list.map((a) => (
+                    <li>
+                      <a href={a.data.category === 'review' && a.data.brandSlug ? `/reviews/${a.data.brandSlug}/` : `/articles/${a.id}/`}>
+                        {a.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          }
+        </div>
+      </div>
+
+      <BlogSidebar />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--vp-c-bg-alt);
+    border: 1px solid var(--vp-c-divider);
+    color: var(--vp-c-text-1);
+    font-size: 0.84rem;
+    text-decoration: none !important;
+  }
+  .tag-pill:hover {
+    border-color: var(--vp-c-brand-1);
+    color: var(--vp-c-brand-1);
+  }
+  .tag-count {
+    font-size: 0.74rem;
+    color: var(--vp-c-text-3);
+  }
+</style>

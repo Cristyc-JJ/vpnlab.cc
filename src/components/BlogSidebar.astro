@@ -1,0 +1,349 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { getCollection } from 'astro:content';
+import { BRANDS } from '../data/brands';
+
+const allArticles = await getCollection('articles');
+const topGuides = allArticles.filter((a) => a.data.category === 'pillar').slice(0, 6);
+const topTutorials = allArticles.filter((a) => a.data.category === 'tutorial').slice(0, 6);
+const brandsByPrice = [...BRANDS].sort((a, b) => a.monthlyStartPrice - b.monthlyStartPrice);
+---
+
+<aside class="vp-posts-aside" aria-label="博客侧边栏">
+  <div class="vp-posts-aside-sticky">
+  <!-- 1. 编辑部名片 (.vp-profile) -->
+  <section class="card vp-profile-card">
+    <div class="vp-profile-head">
+      <BrandLogo size={48} />
+      <div>
+        <strong>网梯实验室</strong>
+        <span class="mono">vpnlab.cc</span>
+      </div>
+    </div>
+    <p class="vp-profile-slogan">看懂机场，选对网络。</p>
+    <p class="vp-profile-desc">
+      记录 2026-2027 机场品牌档案、套餐价格对比、独立评测、风险预警与客户端配置教程。
+    </p>
+    <div class="vp-profile-cta">
+      <a href="/brands/edgenova/" class="btn btn-primary btn-sm" style="width:100%;">主推：边缘节点档案 →</a>
+    </div>
+  </section>
+
+  <!-- 2. 快捷分类/标签/归档 (.vp-posts-nav) -->
+  <nav class="vp-posts-nav" aria-label="文章索引快捷入口">
+    <a href="/tags/" class="vp-nav-box">
+      <span class="mono">#</span>
+      <span>标签</span>
+    </a>
+    <a href="/categories/" class="vp-nav-box">
+      <span class="mono">▤</span>
+      <span>分类</span>
+    </a>
+    <a href="/archives/" class="vp-nav-box">
+      <span class="mono">◷</span>
+      <span>归档</span>
+    </a>
+  </nav>
+
+  <!-- 3. 热门专栏 / 教程榜单 (.popular-posts-widget) -->
+  <section class="card vp-popular-widget">
+    <div class="vp-popular-tabs" role="tablist">
+      <button type="button" class="vp-pop-tab is-active" data-pop="guides">热门指南</button>
+      <button type="button" class="vp-pop-tab" data-pop="tutorials">客户端教程</button>
+    </div>
+    <ol class="vp-popular-list" id="pop-list-guides">
+      {
+        topGuides.map((item, idx) => (
+          <li>
+            <span class={`vp-pop-rank ${idx < 3 ? 'is-top' : ''}`}>{idx + 1}</span>
+            <a href={`/articles/${item.id}/`}>{item.data.title}</a>
+          </li>
+        ))
+      }
+    </ol>
+    <ol class="vp-popular-list" id="pop-list-tutorials" hidden>
+      {
+        topTutorials.map((item, idx) => (
+          <li>
+            <span class={`vp-pop-rank ${idx < 3 ? 'is-top' : ''}`}>{idx + 1}</span>
+            <a href={`/articles/${item.id}/`}>{item.data.title}</a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- 4. 机场排名榜 (.vp-ranking-widget) -->
+  <section class="card vp-ranking-widget">
+    <div class="vp-popular-tabs" role="tablist" aria-label="机场排名榜切换">
+      <button type="button" class="vp-rank-tab is-active" data-rank="order">机场推荐榜</button>
+      <button type="button" class="vp-rank-tab" data-rank="price">月付低价榜</button>
+    </div>
+
+    <ol class="vp-rank-list" id="rank-list-order">
+      {
+        BRANDS.map((b, idx) => (
+          <li class={b.isFeatured ? 'is-featured-row' : ''}>
+            <span class={`vp-pop-rank ${idx < 3 ? 'is-top' : ''}`}>{idx + 1}</span>
+            <img src={b.logo} alt={`${b.name} Logo`} width="20" height="20" class="vp-rank-logo" loading="lazy" />
+            <a href={`/brands/${b.slug}/`} class="vp-rank-name">
+              {b.name}
+              {b.isFeatured && <span class="vp-rank-badge">主推</span>}
+            </a>
+            <span class="mono vp-rank-price">¥{b.monthlyStartPrice}/月</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <ol class="vp-rank-list" id="rank-list-price" hidden>
+      {
+        brandsByPrice.map((b, idx) => (
+          <li>
+            <span class={`vp-pop-rank ${idx < 3 ? 'is-top' : ''}`}>{idx + 1}</span>
+            <img src={b.logo} alt={`${b.name} Logo`} width="20" height="20" class="vp-rank-logo" loading="lazy" />
+            <a href={`/brands/${b.slug}/`} class="vp-rank-name">{b.name}</a>
+            <span class="mono vp-rank-price">¥{b.monthlyStartPrice}/月</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="vp-rank-footer">
+      <a href="/ranking/">查看完整 5 维度排行榜 →</a>
+    </div>
+  </section>
+  </div>
+</aside>
+
+<script>
+  const popTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.vp-pop-tab'));
+  const gList = document.getElementById('pop-list-guides');
+  const tList = document.getElementById('pop-list-tutorials');
+  popTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      popTabs.forEach((b) => b.classList.toggle('is-active', b === btn));
+      const mode = btn.dataset.pop;
+      if (gList && tList) {
+        gList.hidden = mode !== 'guides';
+        tList.hidden = mode !== 'tutorials';
+      }
+    });
+  });
+
+  const rankTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.vp-rank-tab'));
+  const rOrder = document.getElementById('rank-list-order');
+  const rPrice = document.getElementById('rank-list-price');
+  rankTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      rankTabs.forEach((b) => b.classList.toggle('is-active', b === btn));
+      const mode = btn.dataset.rank;
+      if (rOrder && rPrice) {
+        rOrder.hidden = mode !== 'order';
+        rPrice.hidden = mode !== 'price';
+      }
+    });
+  });
+</script>
+
+<style>
+  .vp-posts-aside {
+    min-width: 0;
+  }
+  .vp-posts-aside-sticky {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  @media (min-width: 1024px) {
+    .vp-posts-aside-sticky {
+      position: sticky;
+      top: calc(var(--vp-nav-height) + 16px);
+      max-height: calc(100vh - var(--vp-nav-height) - 24px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      padding-right: 2px;
+    }
+  }
+  .vp-profile-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .vp-profile-head strong {
+    display: block;
+    font-size: 1.02rem;
+  }
+  .vp-profile-head span {
+    font-size: 0.76rem;
+    color: var(--vp-c-teal);
+  }
+  .vp-profile-slogan {
+    margin: 0 0 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .vp-profile-desc {
+    margin: 0 0 14px;
+    font-size: 0.84rem;
+    color: var(--vp-c-text-2);
+    line-height: 1.6;
+  }
+  .vp-posts-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .vp-nav-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 6px;
+    background: var(--vp-c-bg);
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    color: var(--vp-c-text-1);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none !important;
+  }
+  .vp-nav-box:hover {
+    border-color: var(--vp-c-brand-1);
+    color: var(--vp-c-brand-1);
+  }
+  .vp-popular-tabs {
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid var(--vp-c-divider);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .vp-pop-tab {
+    background: none;
+    border: none;
+    padding: 2px 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--vp-c-text-3);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .vp-pop-tab.is-active {
+    color: var(--vp-c-brand-1);
+  }
+  .vp-popular-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .vp-popular-list[hidden] {
+    display: none;
+  }
+  .vp-popular-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  .vp-pop-rank {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--vp-c-text-3);
+    width: 16px;
+    flex-shrink: 0;
+  }
+  .vp-pop-rank.is-top {
+    color: #ea580c;
+  }
+  .vp-popular-list a {
+    color: var(--vp-c-text-1);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .vp-popular-list a:hover {
+    color: var(--vp-c-brand-1);
+  }
+  .vp-rank-tab {
+    background: none;
+    border: none;
+    padding: 2px 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--vp-c-text-3);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .vp-rank-tab.is-active {
+    color: var(--vp-c-brand-1);
+  }
+  .vp-rank-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .vp-rank-list[hidden] {
+    display: none;
+  }
+  .vp-rank-list li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.84rem;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+  .vp-rank-list li.is-featured-row {
+    background: var(--vp-c-brand-soft);
+  }
+  .vp-rank-logo {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .vp-rank-name {
+    color: var(--vp-c-text-1);
+    font-weight: 600;
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vp-rank-badge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: var(--vp-c-brand-1);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+  .vp-rank-price {
+    font-size: 0.78rem;
+    color: var(--vp-c-text-3);
+    flex-shrink: 0;
+  }
+  .vp-rank-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--vp-c-divider);
+    font-size: 0.82rem;
+    text-align: center;
+  }
+</style>

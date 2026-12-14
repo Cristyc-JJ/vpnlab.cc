@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DocTocAside from '../../components/DocTocAside.astro';
+import { BRANDS, type AirportBrand } from '../../data/brands';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const reviews = (await getCollection('articles')).filter((a) => a.data.category === 'review');
+  return BRANDS.map((brand, idx) => {
+    const entry = reviews.find((r) => r.data.brandSlug === brand.slug || r.id === `review-${brand.slug}`);
+    return {
+      params: { slug: brand.slug },
+      props: {
+        brand,
+        entry,
+        prevBrand: idx > 0 ? BRANDS[idx - 1] : null,
+        nextBrand: idx < BRANDS.length - 1 ? BRANDS[idx + 1] : null,
+      },
+    };
+  });
+}
+
+interface Props {
+  brand: AirportBrand;
+  entry?: any;
+  prevBrand: AirportBrand | null;
+  nextBrand: AirportBrand | null;
+}
+
+const { brand, entry, prevBrand, nextBrand } = Astro.props;
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content;
+const headings = rendered?.headings ?? [];
+const charCount = entry?.body ? entry.body.replace(/\s+/g, '').length : 0;
+const readMinutes = Math.max(4, Math.ceil(charCount / 450));
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry?.data.title ?? `${brand.name}机场评测`,
+  description: entry?.data.description ?? brand.summary,
+  datePublished: entry?.data.pubDate ?? brand.verifiedDate,
+  dateModified: entry?.data.updatedDate ?? brand.verifiedDate,
+  author: { '@type': 'Organization', name: '网梯实验室' },
+};
+
+const schemas: Record<string, unknown>[] = [articleSchema];
+if (entry?.data.faqs?.length) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entry.data.faqs.map((f: { q: string; a: string }) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={entry?.data.seoTitle ?? `${brand.name}机场评测：套餐、线路与购买建议｜网梯实验室`}
+  description={entry?.data.description ?? brand.summary}
+  canonicalPath={`/reviews/${brand.slug}/`}
+  ogType="article"
+  jsonLd={schemas}
+  isDocPage={true}
+>
+  <div class="vp-container">
+    <div class="vp-doc-layout">
+      <article class="vp-doc-main">
+        <Breadcrumbs
+          items={[
+            { label: '首页', href: '/' },
+            { label: '独立评测', href: '/reviews/' },
+            { label: `${brand.name}评测` },
+          ]}
+        />
+
+        <header class="vp-doc-header">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+            <img src={brand.logo} alt={`${brand.name} Logo`} width="44" height="44" style="border-radius:10px; border:1px solid var(--vp-c-divider);" />
+            <h1 class="vp-doc-title" style="margin:0;">
+              {entry?.data.title ?? `${brand.name}机场深度评测与选购分析`}
+            </h1>
+          </div>
+          <div class="vp-doc-meta">
+            <span>约 {charCount.toLocaleString()} 字 · 大约 {readMinutes} 分钟 · 核验 {brand.verifiedDate}</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href={`/brands/${brand.slug}/`} class="btn btn-sm btn-secondary">参数档案</a>
+              <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-sm btn-primary">
+                官方入口 ↗
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <div class="prose">
+          {Content ? <Content /> : <p>{brand.summary}</p>}
+        </div>
+
+        <footer class="vp-doc-footer">
+          <nav class="vp-prev-next" aria-label="品牌评测上下篇">
+            {
+              prevBrand ? (
+                <a href={`/reviews/${prevBrand.slug}/`} class="vp-pn-card">
+                  <span class="vp-pn-label">上一家评测</span>
+                  <span class="vp-pn-title">{prevBrand.name}</span>
+                </a>
+              ) : (
+                <div />
+              )
+            }
+            {
+              nextBrand ? (
+                <a href={`/reviews/${nextBrand.slug}/`} class="vp-pn-card vp-pn-next">
+                  <span class="vp-pn-label">下一家评测</span>
+                  <span class="vp-pn-title">{nextBrand.name}</span>
+                </a>
+              ) : (
+                <div />
+              )
+            }
+          </nav>
+        </footer>
+      </article>
+
+      <DocTocAside
+        headings={headings}
+        extraTitle={`${brand.name} · 月付 ¥${brand.monthlyStartPrice} 起`}
+        extraHref={brand.registerUrl}
+        extraLabel={`前往 ${brand.name} 官网 ↗`}
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .vp-doc-header {
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--vp-c-divider);
+  }
+  .vp-doc-title {
+    font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+    line-height: 1.28;
+  }
+  .vp-doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.84rem;
+    color: var(--vp-c-text-3);
+  }
+  .vp-doc-footer {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--vp-c-divider);
+  }
+  .vp-prev-next {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .vp-prev-next {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .vp-pn-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    text-decoration: none !important;
+  }
+  .vp-pn-next { text-align: right; }
+  .vp-pn-label { font-size: 0.76rem; color: var(--vp-c-text-3); }
+  .vp-pn-title { font-size: 0.9rem; font-weight: 600; color: var(--vp-c-brand-1); }
+</style>

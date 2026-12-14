@@ -1,0 +1,152 @@
+---
+import { BRANDS } from '../data/brands';
+
+const wizardData = BRANDS.map((b) => ({
+  slug: b.slug,
+  name: b.name,
+  isFeatured: b.isFeatured,
+  lineCategory: b.lineCategory,
+  monthlyStartPrice: b.monthlyStartPrice,
+  hasQuarterly: b.hasQuarterly,
+  hasYearly: b.hasYearly,
+  hasOneTime: b.hasOneTime,
+  protocols: b.protocols,
+  registerUrl: b.registerUrl,
+  tagline: b.tagline,
+}));
+---
+
+<div class="wizard-card card" id="airport-selector-wizard">
+  <h3>机场选购交互向导</h3>
+  <p class="wiz-sub">选择你的预算、付款周期与线路偏好，系统将基于品牌数据库实时匹配适合的方案。</p>
+
+  <div class="wiz-grid">
+    <label>
+      <span>月付预算上限</span>
+      <select id="wiz-budget">
+        <option value="999">不限（优先稳定与专线）</option>
+        <option value="25">¥25/月 以内</option>
+        <option value="20">¥20/月 以内</option>
+        <option value="16">¥16/月 以内（低门槛试错）</option>
+      </select>
+    </label>
+    <label>
+      <span>首选付款周期</span>
+      <select id="wiz-cycle">
+        <option value="monthly">月付（新手推荐）</option>
+        <option value="quarterly">季付 / 半年付</option>
+        <option value="yearly">年付优惠</option>
+        <option value="oneTime">一次性不限时流量包</option>
+      </select>
+    </label>
+    <label>
+      <span>线路偏好</span>
+      <select id="wiz-line">
+        <option value="all">全部专线 / 中转</option>
+        <option value="IPLC">全线 IPLC 专线</option>
+        <option value="IEPL">IEPL 企业/冗余专线</option>
+        <option value="BGP+IEPL">BGP 多线 + 专线混合</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="wiz-results" id="wiz-results"></div>
+</div>
+
+<script define:vars={{ wizardData }}>
+  const bSel = document.getElementById('wiz-budget');
+  const cSel = document.getElementById('wiz-cycle');
+  const lSel = document.getElementById('wiz-line');
+  const resBox = document.getElementById('wiz-results');
+
+  function runWizard() {
+    if (!bSel || !cSel || !lSel || !resBox) return;
+    const budget = Number(bSel.value);
+    const cycle = cSel.value;
+    const line = lSel.value;
+
+    const matched = wizardData.filter((b) => {
+      if (b.monthlyStartPrice > budget) return false;
+      if (cycle === 'quarterly' && !b.hasQuarterly) return false;
+      if (cycle === 'yearly' && !b.hasYearly) return false;
+      if (cycle === 'oneTime' && !b.hasOneTime) return false;
+      if (line !== 'all' && b.lineCategory !== line) return false;
+      return true;
+    });
+
+    if (matched.length === 0) {
+      resBox.innerHTML = `<p class="wiz-empty">当前组合暂无完全匹配的公开记录，建议放宽预算或首选月付。主力用户可优先查看 <a href="/brands/edgenova/">边缘节点（全线 IPLC，月付 ¥15 起）</a>。</p>`;
+      return;
+    }
+
+    resBox.innerHTML = matched
+      .slice(0, 4)
+      .map(
+        (b) => `
+        <div class="wiz-item ${b.isFeatured ? 'is-featured' : ''}">
+          <div>
+            <strong>${b.name}</strong> ${b.isFeatured ? '<span class="badge badge-featured">重点主推</span>' : ''}
+            <div class="wiz-meta">${b.tagline} · 月付 ¥${b.monthlyStartPrice} 起</div>
+          </div>
+          <div class="wiz-btns">
+            <a href="/brands/${b.slug}/" class="btn btn-sm btn-secondary">档案</a>
+            <a href="${b.registerUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-sm btn-primary">官网 ↗</a>
+          </div>
+        </div>`
+      )
+      .join('');
+  }
+
+  bSel?.addEventListener('change', runWizard);
+  cSel?.addEventListener('change', runWizard);
+  lSel?.addEventListener('change', runWizard);
+  runWizard();
+</script>
+
+<style>
+  .wizard-card h3 { margin: 0 0 6px; }
+  .wiz-sub { margin: 0 0 16px; font-size: 0.9rem; color: var(--ink-muted); }
+  .wiz-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 768px) {
+    .wiz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .wiz-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .wiz-grid select {
+    min-height: 42px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    font-family: inherit;
+  }
+  .wiz-results { display: flex; flex-direction: column; gap: 10px; }
+  :global(.wiz-item) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+  }
+  :global(.wiz-item.is-featured) {
+    border-color: var(--accent-blue);
+    background: #F8FBFF;
+  }
+  :global(.wiz-meta) { font-size: 0.84rem; color: var(--ink-muted); margin-top: 2px; }
+  :global(.wiz-btns) { display: flex; gap: 8px; }
+  :global(.wiz-empty) { margin: 0; font-size: 0.9rem; color: var(--ink-secondary); }
+</style>

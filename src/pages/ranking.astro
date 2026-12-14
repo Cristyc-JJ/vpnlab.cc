@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import DocTocAside from '../components/DocTocAside.astro';
+import { BRANDS, VERIFIED_DATE } from '../data/brands';
+
+const byLowMonthly = [...BRANDS].sort((a, b) => a.monthlyStartPrice - b.monthlyStartPrice);
+const byDiscountMonthly = [...BRANDS].sort((a, b) => (a.discountedMonthlyStart ?? a.monthlyStartPrice) - (b.discountedMonthlyStart ?? b.monthlyStartPrice));
+
+// 每 GB 单价排行榜（仅纳入已公开明确月付价格与流量 GB 的套餐）
+const perGbList = BRANDS.flatMap((b) =>
+  b.plans
+    .filter((p) => p.monthlyPrice && p.trafficGb && p.trafficGb > 0)
+    .map((p) => ({
+      brand: b.name,
+      slug: b.slug,
+      planName: p.name,
+      trafficGb: p.trafficGb!,
+      monthlyPrice: p.monthlyPrice!,
+      perGb: p.monthlyPrice! / p.trafficGb!,
+      registerUrl: b.registerUrl,
+    }))
+).sort((a, b) => a.perGb - b.perGb);
+
+// 年付排行榜（仅纳入已公开明确年付价格的套餐）
+const yearlyList = BRANDS.flatMap((b) =>
+  b.plans
+    .filter((p) => p.yearlyPrice && p.yearlyPrice > 0)
+    .map((p) => ({
+      brand: b.name,
+      slug: b.slug,
+      planName: p.name,
+      trafficLabel: p.trafficLabel,
+      yearlyPrice: p.yearlyPrice!,
+      registerUrl: b.registerUrl,
+    }))
+).sort((a, b) => a.yearlyPrice - b.yearlyPrice);
+
+const byDedicated = BRANDS.filter((b) => b.lineCategory === 'IPLC' || b.lineCategory === 'IEPL');
+
+const headings = [
+  { depth: 2, slug: 'rank-commercial', text: '一、商业推荐与档案序列（含唯一主推）' },
+  { depth: 2, slug: 'rank-monthly', text: '二、纯数据：月付价格排行榜' },
+  { depth: 2, slug: 'rank-pergb', text: '三、纯数据：每 GB 单价排行榜' },
+  { depth: 2, slug: 'rank-yearly', text: '四、纯数据：年付价格排行榜' },
+  { depth: 2, slug: 'rank-dedicated', text: '五、专线资料与信息可信度筛选' },
+];
+---
+
+<BaseLayout
+  title="2026-2027机场排行榜：月付、年付、每GB单价与专线资料榜｜网梯实验室"
+  description="网梯实验室机场排行榜：商业主推（边缘节点）与纯客观数据排序（月付排行榜、每GB单价排行榜、年付排行榜、专线资料筛选）完全隔离，公开计算规则。"
+  canonicalPath="/ranking/"
+  isDocPage={true}
+>
+  <div class="vp-container">
+    <div class="vp-doc-layout">
+      <div class="vp-doc-main">
+        <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场排行榜' }]} />
+        <h1 style="margin:0 0 8px; font-size:clamp(1.45rem, 2.6vw, 1.9rem);">2026-2027 机场排行榜与客观数据排序（核验 {VERIFIED_DATE}）</h1>
+        <p class="section-desc" style="margin-bottom:24px;">
+          严格执行<strong>商业推荐与纯数据排序分离原则</strong>：第一表展示固定档案序与唯一主推（边缘节点）；第二至五表严格按数学公式与公开资料排序，不虚构测速、销量或评分。详细规则见<a href="/disclosure/">推广披露</a>与<a href="/methodology/">评测方法</a>。
+        </p>
+
+        <section id="rank-commercial" style="margin-bottom:28px;">
+          <h2 style="font-size:1.2rem; margin:0 0 8px;">一、商业推荐与档案序列（排序依据：固定收录顺序 01–12，边缘节点为唯一主推）</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>编号</th><th>品牌</th><th>线路类型</th><th>月付起步</th><th>信息分级</th><th>入口</th></tr>
+              </thead>
+              <tbody>
+                {
+                  BRANDS.map((b) => (
+                    <tr>
+                      <td class="mono">#{String(b.order).padStart(2, '0')}</td>
+                      <td>
+                        <a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a>
+                        {b.isFeatured && <span class="badge badge-featured" style="margin-left:6px;">唯一商业主推</span>}
+                      </td>
+                      <td>{b.lineType}</td>
+                      <td class="mono">¥{b.monthlyStartPrice}</td>
+                      <td><span class="badge badge-cyan">{b.verificationLevel}</span></td>
+                      <td><a href={b.registerUrl} target="_blank" rel="noopener noreferrer nofollow">官网 ↗</a></td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="rank-monthly" style="margin-bottom:28px;">
+          <h2 style="font-size:1.2rem; margin:0 0 8px;">二、纯数据：月付价格排行榜（计算规则：按月付起步原价由低到高）</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>纯数据排名</th><th>品牌</th><th>月付原价起步</th><th>参考优惠码</th><th>折后月付估算</th><th>详情</th></tr></thead>
+              <tbody>
+                {
+                  byLowMonthly.map((b, idx) => (
+                    <tr>
+                      <td class="mono">{idx + 1}</td>
+                      <td><a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a></td>
+                      <td class="mono">¥{b.monthlyStartPrice}/月</td>
+                      <td class="mono">{b.couponCode ?? '-'}</td>
+                      <td class="mono">¥{b.discountedMonthlyStart ?? b.monthlyStartPrice}/月</td>
+                      <td><a href={`/brands/${b.slug}/`}>档案</a></td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="rank-pergb" style="margin-bottom:28px;">
+          <h2 style="font-size:1.2rem; margin:0 0 8px;">三、纯数据：每 GB 单价排行榜（公式：月付原价 ÷ 月流量 GB，仅纳入公开配额档位）</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>排名</th><th>品牌</th><th>套餐名称</th><th>月流量</th><th>月付价格</th><th>每 GB 单价</th></tr></thead>
+              <tbody>
+                {
+                  perGbList.slice(0, 15).map((r, i) => (
+                    <tr>
+                      <td class="mono">{i + 1}</td>
+                      <td><a href={`/brands/${r.slug}/`}><strong>{r.brand}</strong></a></td>
+                      <td>{r.planName}</td>
+                      <td class="mono">{r.trafficGb} GB</td>
+                      <td class="mono">¥{r.monthlyPrice}</td>
+                      <td class="mono"><strong>¥{r.perGb.toFixed(3)}/GB</strong></td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="rank-yearly" style="margin-bottom:28px;">
+          <h2 style="font-size:1.2rem; margin:0 0 8px;">四、纯数据：年付价格排行榜（按公开年付总价由低到高，未公开品牌不列入）</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>排名</th><th>品牌</th><th>年付套餐</th><th>流量配额</th><th>年付总价</th><th>月均参考（年付÷12）</th></tr></thead>
+              <tbody>
+                {
+                  yearlyList.map((r, i) => (
+                    <tr>
+                      <td class="mono">{i + 1}</td>
+                      <td><a href={`/brands/${r.slug}/`}><strong>{r.brand}</strong></a></td>
+                      <td>{r.planName}</td>
+                      <td class="mono">{r.trafficLabel}</td>
+                      <td class="mono">¥{r.yearlyPrice}/年</td>
+                      <td class="mono">¥{(r.yearlyPrice / 12).toFixed(2)}/月</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="rank-dedicated">
+          <h2 style="font-size:1.2rem; margin:0 0 8px;">五、专线资料与使用建议筛选（IPLC / IEPL 专线品牌）</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>品牌</th><th>专线类别</th><th>公开节点规模</th><th>倍率</th><th>资料状态</th><th>使用建议</th></tr></thead>
+              <tbody>
+                {
+                  byDedicated.map((b) => (
+                    <tr>
+                      <td><a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a></td>
+                      <td>{b.lineType}</td>
+                      <td class="mono">{b.nodeCountLabel}</td>
+                      <td class="mono">{b.multiplier ?? '以官网为准'}</td>
+                      <td><span class="badge badge-cyan">{b.verificationLevel}</span></td>
+                      <td style="font-size:0.82rem;">{b.isFeatured ? '主力专线首选' : '建议月付体验起步'}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <DocTocAside
+        headings={headings}
+        extraTitle="进入全品牌交互比价"
+        extraHref="/price/"
+        extraLabel="套餐价格中心 →"
+      />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,73 @@
+﻿url,title,category,zh_chars,non_ws_chars,h2_count,h3_count,internal_links,faq_count,updated_date
+/articles/2026-2027-airport-guide/,2026-2027机场推荐完整指南：专线架构、选购标准与全周期实操避坑,pillar,10416,18444,9,29,83,6,2026-12-14
+/articles/2026-2027-airport-ranking-compare/,2026-2027机场排行榜与品牌对比：12家专线机场公开参数深度横评,pillar,10128,18920,9,31,72,6,2026-12-14
+/articles/2026-2027-tizi-guide/,2026-2027梯子推荐完整指南：个人上网工具分类、专线梯子选型与全平台教程,pillar,10101,18076,10,31,59,6,2026-12-14
+/articles/2026-2027-vpn-guide/,2026-2027 VPN推荐与选购指南：商业VPN与专线机场的技术边界及替代方案,pillar,10049,16894,13,26,46,6,2026-12-14
+/articles/airport-billing-cycles-compare/,机场套餐月付、年付与流量包比较：现金流风险、单位成本与不同人群选型决策,pillar,10115,16579,9,34,63,6,2026-12-14
+/articles/airport-node-timeout-fix/,机场节点超时解决方法：系统时间校准、DNS 污染与本地网络排查清单,troubleshooting,1477,2533,4,8,6,4,2026-04-10
+/articles/airport-per-gb-cost-guide/,2026–2027机场套餐每GB成本比较：全站12家品牌单价核算与真实性价比账本,scenario,2292,5410,4,2,31,5,2026-12-14
+/articles/airport-pre-purchase-safety-check/,机场购买前安全检查清单：定价合理性、协议透明度与隐私防坑指南,troubleshooting,2359,3269,5,11,5,4,2026-04-12
+/articles/airport-risk-avoidance-pillar/,机场跑路风险与选购避坑指南：资金安全、高危信号识别与多线冗余策略,pillar,10060,14956,13,31,38,6,2026-12-14
+/articles/airport-scam-risk-check/,机场跑路风险判断与异常信号识别：从失联征兆到止损应对指南,troubleshooting,2315,3052,5,9,3,4,2026-04-12
+/articles/airport-traffic-multiplier/,机场流量倍率怎么计算：1x / 2x / 0.5x 计费公式与防超额指南,knowledge,1286,2120,4,9,4,4,2026-04-10
+/articles/airport-vs-vpn-scenarios/,机场与VPN的区别及使用场景：架构原理、分流能力与实战选型对照,pillar,10123,17196,13,23,42,6,2026-12-14
+/articles/android-airport-import/,Android 机场订阅导入教程：一键导入失败处理与国产手机后台保活设置,tutorial,1064,1856,5,7,5,3,2026-04-10
+/articles/android-connect-fail-fix/,Android 节点无法连接与后台断流修复：电池优化、v2rayNG 与路由权限排查,troubleshooting,2289,3549,5,8,5,4,2026-04-12
+/articles/beginner-airport-guide/,2026–2027新手机场推荐：零踩坑入门门槛、客户端兼容与首单避坑指南,scenario,2324,4387,5,1,15,5,2026-12-14
+/articles/budget-airport-scenarios/,2026–2027低价预算机场选购方案：¥12–¥18/月与百元内年付真实可行清单,scenario,2277,4798,5,4,33,5,2026-12-14
+/articles/cheap-airport-price-analysis/,便宜机场推荐与套餐价格分析：单位GB成本核算、低价陷阱与高性价比选购,pillar,10022,18689,9,31,80,6,2026-12-14
+/articles/clash-rules-routing/,Clash 规则分流配置教程：Rule/Global/Direct 模式、规则集与国内外分流实战,tutorial,2229,4621,6,9,5,4,2026-04-12
+/articles/clash-subscription-update-fail/,Clash 订阅更新失败解决方法：代理环路、UA 拦截与 DNS 解析处理,troubleshooting,1444,2660,4,8,7,4,2026-04-10
+/articles/clash-subscription-update/,Clash 订阅自动更新与定时拉取配置教程：周期设置、代理更新与防覆盖技巧,tutorial,2224,3795,6,8,5,4,2026-04-12
+/articles/clash-verge-connected-no-internet/,Clash Verge 连接成功但无法上网排查：系统代理、端口冲突与分流修复指南,troubleshooting,2655,4205,5,9,4,4,2026-04-12
+/articles/clash-verge-rev-guide/,Clash Verge Rev 完整教程：Windows 与 macOS 下载选包、订阅导入与 TUN 分流,tutorial,1282,2862,6,8,4,3,2026-04-10
+/articles/clash-verge-rev-macos-guide/,Clash Verge Rev macOS 完整教程：Apple Silicon / Intel 选包、系统代理与增强模式,tutorial,2231,4632,6,11,5,4,2026-04-12
+/articles/direct-relay-vs-dedicated-line/,直连、中转与专线区别深度解析：网络拓扑、延迟表现与抗丢包机制对比,knowledge,2494,3546,4,10,4,4,2026-12-14
+/articles/dns-error-fix/,机场代理 DNS 异常与污染排查：Fake-IP 故障、DNS 泄露与加密解析修复,troubleshooting,2223,4055,5,9,3,4,2026-04-12
+/articles/evening-peak-congestion-fix/,晚高峰网络卡顿排查：国际出口拥堵识别、节点切换与专线选择,troubleshooting,1414,2264,4,6,9,4,2026-04-10
+/articles/flclash-guide/,FlClash 使用教程：基于 Mihomo 内核的跨平台开源代理客户端配置,tutorial,909,2106,6,6,4,3,2026-04-10
+/articles/hiddify-guide/,Hiddify 跨平台客户端教程：sing-box 内核、多协议支持与订阅导入全解,tutorial,2190,4304,6,9,5,4,2026-04-12
+/articles/high-traffic-airport-guide/,2026–2027大流量机场推荐：300GB–1.2TB高配额专线套餐与单价全对比,scenario,2359,5030,5,4,22,5,2026-12-14
+/articles/high-value-airport-guide/,2026–2027高性价比机场推荐：综合专线架构、1x倍率与单位成本全面评测,scenario,2355,5083,5,5,26,5,2026-12-14
+/articles/hysteria2-protocol/,Hysteria2 协议原理、QUIC 拥塞控制与适用网络环境深度解析,knowledge,2233,4093,5,11,5,4,2026-12-14
+/articles/iepl-airport-guide/,2026–2027 IEPL专线机场推荐：企业级以太网专线对比与选型清单,scenario,2354,4888,5,4,25,5,2026-12-14
+/articles/iphone-airport-import/,iPhone 机场订阅导入完整指南：多种导入方式对比与 App Store 跨区注意事项,tutorial,1058,1798,5,3,5,3,2026-04-10
+/articles/iphone-import-fail-fix/,iPhone 机场订阅导入失败解决方法：Shadowrocket、Stash 报错与网络权限排查,troubleshooting,2327,3885,5,10,5,4,2026-04-12
+/articles/iplc-airport-guide/,2026–2027 IPLC专线机场推荐：全线IPLC架构对比、价格门槛与避坑指南,scenario,2295,4753,5,4,17,5,2026-12-14
+/articles/iplc-iepl-bgp-relay-guide/,IPLC、IEPL、BGP与中转线路深度解析：跨境传输架构原理与选型避坑,pillar,10037,16437,13,30,47,6,2026-12-14
+/articles/iplc-vs-iepl/,IPLC 与 IEPL 的区别：二层/三层架构差异、适用场景与机场标注现状,knowledge,1796,2879,5,7,4,4,2026-04-10
+/articles/macos-airport-import/,macOS 机场订阅导入与权限设置指南：Gatekeeper 放行、VPN 扩展授权与连通排查,tutorial,2202,4212,7,10,5,4,2026-04-12
+/articles/mihomo-core-guide/,Mihomo 内核配置教程：原 Clash Meta 机制解析、DNS 分流与规则集实战,tutorial,895,2938,5,4,3,3,2026-04-10
+/articles/monthly-airport-guide/,2026–2027月付机场推荐：低试错门槛的专线套餐横评与首单选购指南,scenario,2643,5453,5,4,34,5,2026-12-14
+/articles/multi-device-airport-guide/,2026–2027多设备机场推荐：不限设备数、家庭共享与主机代理专线对比,scenario,2228,4767,4,4,20,5,2026-12-14
+/articles/node-latency-packet-loss/,节点延迟和丢包怎么理解：TCPing 与 URLTest 差异及真实网络影响,knowledge,1202,2032,4,5,6,4,2026-04-10
+/articles/review-dalaoyun/,大佬云（DaLaoYun）深度评测：多线 IEPL + 多地 BGP 架构、180+ 节点与家庭多端共享解析,review,6153,9730,8,21,29,6,2026-12-14
+/articles/review-edgenova/,边缘节点（EdgeNova）深度评测：全线 IPLC 专线架构、1x 倍率与主力适用性解析,review,10246,16634,9,31,50,4,2026-12-14
+/articles/review-huanqiuti/,环球梯（HuanQiuTi）深度评测：BGP 中转 + IEPL 均衡架构与备选订阅评估指南,review,6019,10093,8,24,41,6,2026-12-14
+/articles/review-jilianyun/,极连云（JiLianYun）深度评测：大流量梯度定价、IPLC+BGP 混合架构与每 GB 成本拆解,review,6069,10802,9,21,38,4,2026-12-14
+/articles/review-kosing/,可信云（Kosing）深度评测：隐私优先 IEPL 专线、VLESS/Trojan 协议与 ¥12/月折后小包分析,review,6100,10628,7,20,38,6,2026-12-14
+/articles/review-kuaili/,快狸（KuaiLi）深度评测：¥15/月低门槛试错、BGP 三网优化与套餐单价倒挂提醒,review,6033,11023,9,23,41,4,2026-12-14
+/articles/review-lightyear/,光年梯（LightYear）深度评测：VLESS 与 Hysteria2 现代协议栈、全程 IPLC 与独享专线解析,review,6008,11665,9,20,42,4,2026-12-14
+/articles/review-liulianyun/,榴莲云（LiuLianYun）深度评测：IPLC/IEPL 混合专线、¥16.8/月起与 HTTP 入口安全隔离提醒,review,6100,9984,7,26,29,6,2026-12-14
+/articles/review-shandianshu/,闪电鼠（ShanDianShu）深度评测：IEPL 双入口冗余专线机制与 ¥15.4/月起入门分析,review,6002,9623,8,23,34,6,2026-12-14
+/articles/review-shenxing/,神行加速（ShenXing）深度评测：IEPL 智能选路与移动端 Wi-Fi/5G 切换场景解析,review,6011,10095,8,25,35,6,2026-12-14
+/articles/review-speedworld/,速界（SpeedWorld）深度评测：IEPL 企业专线、全周期四档定价与游戏主机代理场景解析,review,6034,10730,9,22,41,4,2026-12-14
+/articles/review-yunjiexian/,云界线（YunJieXian）深度评测：IEPL 基础专线、7 折优惠后 ¥15.4/月起与公开信息边界核验,review,6046,10502,8,23,45,6,2026-12-14
+/articles/shadowrocket-guide/,Shadowrocket 完整教程：外区 App Store 下载、订阅导入与全局路由设置,tutorial,1135,2236,5,7,4,3,2026-04-10
+/articles/shadowsocks-protocol/,Shadowsocks 协议原理、AEAD 加密机制与现代机场适配现状,knowledge,2209,4047,5,9,4,4,2026-12-14
+/articles/sing-box-guide/,sing-box 使用教程：新一代通用代理内核、VLESS 与 Hysteria2 配置指南,tutorial,975,2357,6,5,3,3,2026-04-10
+/articles/stable-airport-selection/,稳定机场推荐与选购方法：IPLC/IEPL专线判别、容灾配置与长效避坑指南,pillar,10019,16066,9,33,65,6,2026-12-14
+/articles/stable-work-airport-guide/,2026–2027办公与学术稳定机场推荐：开发协作、AI检索与双线容灾方案,scenario,2446,4518,5,3,19,5,2026-12-14
+/articles/stash-guide/,Stash 订阅教程：iOS 与 macOS 原生 Clash 兼容、覆写配置与流量面板,tutorial,1091,2228,6,3,3,3,2026-04-10
+/articles/trojan-protocol/,Trojan 协议原理、TLS 伪装特征与机场专线稳定性特点,knowledge,2211,3705,5,8,4,4,2026-12-14
+/articles/tun-mode-connect-fail/,TUN 模式无法连接与虚拟网卡修复：Service Mode、Wintun 与路由冲突排查,troubleshooting,2391,4049,5,9,5,4,2026-04-12
+/articles/tun-vs-system-proxy/,TUN 模式与系统代理的区别：虚拟网卡接管及终端/游戏/UWP 应用代理原理,knowledge,1435,2653,4,6,6,4,2026-04-10
+/articles/unlimited-time-airport-guide/,2026–2027不限时机场推荐：一次性流量包对比、单价核算与适用边界,scenario,2428,4264,5,4,19,5,2026-12-14
+/articles/v2rayn-guide/,v2rayN 使用教程：Windows 下载选包、多内核切换与系统代理路由配置,tutorial,1086,2360,6,5,3,3,2026-04-10
+/articles/v2rayng-guide/,v2rayNG 使用教程：Android 下载安装、订阅导入与分应用代理配置,tutorial,1137,2023,5,8,4,3,2026-04-10
+/articles/vless-protocol/,VLESS 协议原理、XTLS-Vision 流控机制与客户端内核要求解析,knowledge,2319,4143,5,11,5,4,2026-12-14
+/articles/what-is-airport-subscription/,机场订阅是什么：订阅链接结构、Base64/YAML 格式与安全保护指南,knowledge,1402,2446,5,4,6,4,2026-04-10
+/articles/what-is-bgp-line/,BGP 线路是什么：多线 BGP 智能选路原理与三网优化意义,knowledge,1460,2084,5,7,4,4,2026-04-10
+/articles/what-is-universal-subscription/,通用订阅是什么意思：UA 识别原理、Subconverter 转换与兼容性解析,knowledge,1212,2273,4,4,4,4,2026-04-10
+/articles/windows-airport-import/,Windows 机场订阅导入完整指南：一键导入、剪贴板与本地文件导入详解,tutorial,2257,4034,6,9,5,4,2026-04-12
+/articles/yearly-airport-guide/,2026–2027年付机场推荐：常规年付8折省钱对比与百元内轻量年付选购指南,scenario,2542,4903,5,4,24,5,2026-12-14
