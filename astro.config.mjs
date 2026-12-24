@@ -8,6 +8,7 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes('/search/') &&
+        !page.includes('/go/') &&
         !page.includes('/404'),
     }),
   ],

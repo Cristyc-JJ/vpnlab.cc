@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /search/
+Disallow: /go/
 Disallow: /404
 
 Sitemap: https://vpnlab.cc/sitemap.xml

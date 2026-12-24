@@ -86,7 +86,7 @@ export const BRANDS: AirportBrand[] = [
       '不限制客户端同时在线设备数',
       '月付最低 ¥15/月起，公开 8 折优惠码 xk808，极界·标准 120GB/月 ¥22（折后约 ¥17.6/月）',
     ],
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: '/go/edgenova/',
     logo: '/images/brands/edgenova.webp',
     lineType: '全线 IPLC 专线',
     lineCategory: 'IPLC',
